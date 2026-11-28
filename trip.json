@@ -928,7 +928,8 @@
    "id": "t1",
    "title": "ซื้อ eSIM",
    "text": "ซื้อผ่าน Trip.com",
-   "link": "https://th.trip.com/things-to-do/detail/49254037?locale=th-TH&curr=THB"
+   "link": "https://th.trip.com/things-to-do/detail/49254037?locale=th-TH&curr=THB",
+   "done": false
   },
   {
    "id": "t2",
