@@ -259,11 +259,15 @@
       </div>`;
   }
   function renderTips() {
+    const done = state.tips.filter((t) => t.done).length;
     $('#view-tips').innerHTML = `
-      <h2 class="section">📌 ทิปส์ & สิ่งที่ต้องเตรียม</h2>
-      <div class="grid two">${state.tips.map((t) => `<div class="card tip">
-        <div style="display:flex;justify-content:space-between;gap:8px"><h4>${esc(t.title)}</h4>
-          <span class="edit-only" style="gap:2px"><button class="icon-btn" data-act="edit-tip" data-id="${t.id}">✏️</button><button class="icon-btn" data-act="del-tip" data-id="${t.id}">🗑</button></span></div>
+      <h2 class="section">📌 ทิปส์ & สิ่งที่ต้องเตรียม <span class="muted">เตรียมแล้ว ${done}/${state.tips.length}</span></h2>
+      <div class="grid two">${state.tips.map((t) => `<div class="card tip ${t.done ? 'done' : ''}">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <button class="check" data-act="toggle-tip" data-id="${t.id}" title="เช็คว่าเตรียมแล้ว" aria-pressed="${!!t.done}">${t.done ? '✓' : ''}</button>
+          <h4 style="flex:1">${esc(t.title)}</h4>
+          <span class="edit-only" style="gap:2px"><button class="icon-btn" data-act="edit-tip" data-id="${t.id}">✏️</button><button class="icon-btn" data-act="del-tip" data-id="${t.id}">🗑</button></span>
+        </div>
         ${t.text ? `<p>${linkify(t.text)}</p>` : ''}
         ${t.link ? `<div class="links"><a class="link-btn ${/tiktok/.test(t.link) ? 'tt' : ''}" href="${esc(t.link)}" target="_blank" rel="noopener">${/tiktok/.test(t.link) ? '🎵 ดูวิธีใน TikTok' : '🔗 เปิดลิงก์'}</a></div>` : ''}
       </div>`).join('')}</div>
@@ -392,15 +396,16 @@
   }
   function editExpense(id) {
     const e = id ? state.expenses.find((x) => x.id === id) : { id: uid('e'), day: view === 'day' ? dayIdx : 0, label: '', cny: '', payer: '', split: '' };
-    const people = (state.trip.travelers || '').split(/[·,]/).map((s) => s.trim()).filter(Boolean);
+    const people = ['บอส', 'กิ๊ฟ'];
+    if (e.payer && !people.includes(e.payer)) people.push(e.payer);
     openForm(id ? 'แก้ไขค่าใช้จ่าย' : 'เพิ่มค่าใช้จ่าย', [
       { row: [{ name: 'day', label: 'วัน', type: 'select', value: e.day, options: dayOptions(false) }, { name: 'cny', label: 'จำนวน (¥)', type: 'number', step: '0.01', value: e.cny, req: true }] },
       { name: 'label', label: 'รายการ', value: e.label, req: true, ph: 'เช่น Didi รร. → Disneyland' },
-      { row: [{ name: 'payer', label: 'จ่ายโดย', type: 'select', value: e.payer, options: [{ v: '', t: '—' }].concat(people.map((p) => ({ v: p, t: p }))) }, { name: 'split', label: 'หาร', value: e.split, ph: 'เช่น หาร 4' }] },
+      { row: [{ name: 'payer', label: 'จ่ายโดย', type: 'select', value: e.payer, options: [{ v: '', t: '—' }].concat(people.map((p) => ({ v: p, t: p }))) }, { name: 'split', label: 'หาร', value: e.split, ph: 'เช่น หาร 2' }] },
     ], (v) => { Object.assign(e, v, { day: +v.day, cny: Number(v.cny) }); if (!id) state.expenses.push(e); save(); });
   }
   function editTip(id) {
-    const t = id ? state.tips.find((x) => x.id === id) : { id: uid('t'), title: '', text: '', link: '' };
+    const t = id ? state.tips.find((x) => x.id === id) : { id: uid('t'), title: '', text: '', link: '', done: false };
     openForm(id ? 'แก้ไขทิปส์' : 'เพิ่มทิปส์', [
       { name: 'title', label: 'หัวข้อ', value: t.title, req: true },
       { name: 'text', label: 'รายละเอียด', type: 'textarea', value: t.text },
@@ -490,6 +495,11 @@
       case 'edit-rate':
         openForm('อัตราแลกเปลี่ยน', [{ name: 'rate', label: '1 หยวน (¥) = ? บาท', type: 'number', step: '0.0001', value: state.trip.rate, req: true }], (v) => { state.trip.rate = Number(v.rate); save(); });
         break;
+      case 'toggle-tip': {
+        const t = state.tips.find((x) => x.id === id);
+        if (t) { t.done = !t.done; save(null); }
+        break;
+      }
       case 'edit-tip': editTip(id); break;
       case 'add-tip': editTip(); break;
       case 'del-tip': if (confirm('ลบทิปส์นี้?')) { state.tips = state.tips.filter((x) => x.id !== id); save('ลบแล้ว'); } break;

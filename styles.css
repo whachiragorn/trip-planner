@@ -161,8 +161,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .tbl tfoot td { font-weight: 700; border-bottom: 0; }
 .tbl .act { width: 1%; white-space: nowrap; }
 
-.tip h4 { margin: 0 0 4px; }
-.tip p { margin: 0; white-space: pre-line; color: var(--ink-2); font-size: .9rem; }
+.tip h4 { margin: 2px 0 4px; }
+.tip p { margin: 6px 0 0; white-space: pre-line; color: var(--ink-2); font-size: .9rem; }
+.tip.done .check { background: var(--green); border-color: var(--green); }
+.tip.done h4 { text-decoration: line-through; color: var(--muted); }
+.tip.done p { opacity: .65; }
 
 .empty { text-align: center; color: var(--muted); padding: 24px; }
 
