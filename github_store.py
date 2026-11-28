@@ -57,6 +57,7 @@ class GitHubStore:
         self.last_change = 0.0
         self.last_error = ''
         self.last_try = 0.0
+        self.last_sync = 0.0
         if self.enabled:
             threading.Thread(target=self._worker, daemon=True).start()
 
@@ -147,14 +148,36 @@ class GitHubStore:
                 elif self.dirty:
                     self.sha = sha  # keep the newer local edit, push it on top
                 self.loaded = True
+                self.last_sync = time.time()
                 self.last_error = ''
                 log(f'loaded {REPO}@{BRANCH}:{PATH}')
             except Exception as e:  # network / auth problem → keep serving the local file
                 self.last_error = str(e)
                 log('load error:', e)
 
+    def refresh_if_stale(self):
+        """Pick up external commits to the data branch without restarting the server."""
+        if not self.enabled or not self.loaded:
+            return
+        with self.lock:
+            if self.dirty or time.time() - self.last_sync < 5:
+                return
+            self.last_sync = time.time()
+            cur_sha = self.sha
+        try:
+            data, sha = self._fetch()
+            if data is not None and sha != cur_sha:
+                with self.lock:
+                    if not self.dirty:
+                        self.data, self.sha = data, sha
+                        self._write_local(data)
+                        log(f'synced newer {PATH} from "{BRANCH}"')
+        except Exception as e:
+            log('refresh error:', e)
+
     def get(self):
         self.ensure_loaded()
+        self.refresh_if_stale()
         with self.lock:
             if self.data is None:
                 self.data = self._read_local()
