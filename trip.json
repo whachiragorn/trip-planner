@@ -95,6 +95,28 @@
      "cn": "唯庭R酒店(南京路步行街人民广场站店)"
     },
     {
+     "id": "i7",
+     "time": "18:45",
+     "title": "Starbucks Coffee Zhenxuan (Shanghai Torrefaction Workshop)",
+     "note": "🚶‍♂️เดินจาก B&C มาได้อยู่ใกล้ๆ *** แวะถ่ายรูปลงสตอรี่ เดินดูโรงคั่วกาแฟชิวๆ\n⏰ เปิด 09:00-23:00 (ข้อมูลจาก Google) อยู่ 789 Nanjing West Rd\n🚗 จาก รร. — แนะนำ: รถไฟฟ้า Line 2 People's Square → Nanjing West Rd (1 สถานี) | สำรอง: Didi",
+     "amap": "https://surl.amap.com/1Yl1wNbzBgqf",
+     "tiktok": "https://vt.tiktok.com/ZSuYqe4t7/",
+     "extraLinks": [],
+     "done": false,
+     "cn": "星巴克臻选上海烘焙工坊"
+    },
+    {
+     "id": "i8",
+     "time": "19:10",
+     "title": "LOUIS VUITTON Feifan Zhilv Exhibition",
+     "note": "🚶‍♂️เดินจาก Starbuck มาได้ ***แวะถ่ายรูปลงสตอรี่\n🚗 เดินจาก Starbucks Reserve (อยู่ติดกัน) แวะถ่ายรูปสั้นๆ ก่อนไปกินข้าว 19:30",
+     "amap": "https://surl.amap.com/2DVTtdz1u3pU",
+     "tiktok": "https://vt.tiktok.com/ZSuYVXs5G/",
+     "extraLinks": [],
+     "done": false,
+     "cn": "路易威登 非凡之旅"
+    },
+    {
      "id": "i10",
      "time": "19:30",
      "title": "กินข้าวเย็น Xie Sanbao (บะหมี่มันปู)",
@@ -104,6 +126,17 @@
      "extraLinks": [],
      "done": false,
      "cn": "天津路513号"
+    },
+    {
+     "id": "i6",
+     "time": "20:30",
+     "title": "แวะกินขนมร้าน Butterful & creamorous",
+     "note": "ร้านอยู่ตรง West Nanjing station exit 4\nแวะของหวานหลังมื้อเย็น Xie Sanbao (ร้านอยู่สถานีเดียวกัน ทางออก 1 กับ 4) ซื้อกลับไปกินที่ รร. ก็ได้\n🚗 เดินในสถานี Nanjing West Rd",
+     "amap": "https://surl.amap.com/dr58saR9BA",
+     "tiktok": "https://www.tiktok.com/@larkpuapaichim/video/7601146100807994632?q=Butterful%20%26%20creamorous&t=1771169275623",
+     "extraLinks": [],
+     "done": false,
+     "cn": "Butterful&Creamorous黄油与面包(南京西路店)"
     },
     {
      "id": "i5",
@@ -782,39 +815,6 @@
   }
  ],
  "ideas": [
-  {
-   "id": "i7",
-   "time": "",
-   "title": "Starbucks Coffee Zhenxuan (Shanghai Torrefaction Workshop)",
-   "note": "🚶‍♂️เดินจาก B&C มาได้อยู่ใกล้ๆ *** แวะถ่ายรูปลงสตอรี่ เดินดูโรงคั่วกาแฟชิวๆ",
-   "amap": "https://surl.amap.com/1Yl1wNbzBgqf",
-   "tiktok": "https://vt.tiktok.com/ZSuYqe4t7/",
-   "extraLinks": [],
-   "done": false,
-   "cn": "星巴克臻选上海烘焙工坊"
-  },
-  {
-   "id": "i8",
-   "time": "",
-   "title": "LOUIS VUITTON Feifan Zhilv Exhibition",
-   "note": "🚶‍♂️เดินจาก Starbuck มาได้ ***แวะถ่ายรูปลงสตอรี่",
-   "amap": "https://surl.amap.com/2DVTtdz1u3pU",
-   "tiktok": "https://vt.tiktok.com/ZSuYVXs5G/",
-   "extraLinks": [],
-   "done": false,
-   "cn": "路易威登 非凡之旅"
-  },
-  {
-   "id": "i6",
-   "time": "20:00",
-   "title": "แวะกินขนมร้าน Butterful & creamorous",
-   "note": "ร้านอยู่ตรง West Nanjing station exit 4",
-   "amap": "https://surl.amap.com/dr58saR9BA",
-   "tiktok": "https://www.tiktok.com/@larkpuapaichim/video/7601146100807994632?q=Butterful%20%26%20creamorous&t=1771169275623",
-   "extraLinks": [],
-   "done": false,
-   "cn": "Butterful&Creamorous黄油与面包(南京西路店)"
-  },
   {
    "id": "imx04w47ej4yv",
    "time": "",
