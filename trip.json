@@ -266,17 +266,6 @@
      "cn": "天安千树"
     },
     {
-     "id": "i28",
-     "time": "18:00",
-     "title": "จุดถ่ายรูป IFC Mall",
-     "note": "📍didi ปักหมุดลง IFC mall (Northeast gate)\n📍กรณีไปรฟฟ Luijiazui subway Exit 6 (อ่านว่า ลู่-เจีย-จุ่ย)\n⏰ ตึกที่จะต้องถ่ายรูปคู่ด้วยเปิดไฟ6โมง ปิดไฟ4ทุ่ม กรณีอากาศหนาวปิด3ทุ่ม\nย้ายมา 18:00 เพื่อให้ได้รูปตอนตึกเปิดไฟแล้ว\n🚗 เดินกลับจาก Disney Store",
-     "amap": "https://surl.amap.com/jkUKdzI1qajU",
-     "tiktok": "https://vt.tiktok.com/ZSmW27R7R/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "上海国金中心商场(东北门)"
-    },
-    {
      "id": "i50",
      "time": "17:00",
      "title": "Grace",
@@ -299,6 +288,17 @@
      "cn": "迪士尼旗舰店(陆家嘴店)"
     },
     {
+     "id": "i28",
+     "time": "18:00",
+     "title": "จุดถ่ายรูป IFC Mall",
+     "note": "📍didi ปักหมุดลง IFC mall (Northeast gate)\n📍กรณีไปรฟฟ Luijiazui subway Exit 6 (อ่านว่า ลู่-เจีย-จุ่ย)\n⏰ ตึกที่จะต้องถ่ายรูปคู่ด้วยเปิดไฟ6โมง ปิดไฟ4ทุ่ม กรณีอากาศหนาวปิด3ทุ่ม\nย้ายมา 18:00 เพื่อให้ได้รูปตอนตึกเปิดไฟแล้ว\n🚗 เดินกลับจาก Disney Store",
+     "amap": "https://surl.amap.com/jkUKdzI1qajU",
+     "tiktok": "https://vt.tiktok.com/ZSmW27R7R/",
+     "extraLinks": [],
+     "done": false,
+     "cn": "上海国金中心商场(东北门)"
+    },
+    {
      "id": "i27",
      "time": "19:00",
      "title": "Long time ago สาขา 818 plaza",
@@ -313,12 +313,23 @@
      "id": "i9",
      "time": "20:30",
      "title": "Yuyuan Garden (อวี้หยวน)",
-     "note": "📍ปักหมุดไปที่ Yuyuan garden shopping mall (gate2)\n🥟 Nanxiang Steamed Bun Restaurant (เสี่ยวหลงเปาหลอดดูด)\n🍡โมจิครีมชีสที่อยู่ตรงข้าม mcdonal's ร้านเล็ก (gate7)",
+     "note": "📍ปักหมุดไปที่ Yuyuan garden shopping mall (gate2)\n🥟 Nanxiang Steamed Bun Restaurant (เสี่ยวหลงเปาหลอดดูด)\n🍡โมจิครีมชีสที่อยู่ตรงข้าม mcdonal's ร้านเล็ก (gate7)\nกินร้านเนื้อแกะเสียบไม้มาแล้วตอน 19:00 ถ้ายังอิ่ม ข้ามเสี่ยวหลงเปา Nanxiang แล้วซื้อแค่โมจิครีมชีส (Google บอกว่า Nanxiang สาขา Yuyuan เปิดถึง 21:30)",
      "amap": "https://surl.amap.com/1MOXGl4108V1",
      "tiktok": "https://www.tiktok.com/@dg_travel/video/7512777985037012246?q=Yuyuan%20Garden&t=1771169946474",
      "extraLinks": [],
      "done": false,
      "cn": "豫园商城(2号门)"
+    },
+    {
+     "id": "imx0b5iro7xbi",
+     "time": "21:30",
+     "title": "กลับ รร. ไปนอนจ้า",
+     "cn": "唯庭R酒店(南京路步行街人民广场站店)",
+     "note": "🚗 Yuyuan → รร. — แนะนำ: รถไฟฟ้า Line 10 จากสถานี Yuyuan Garden ไป Nanjing East Rd แล้วเดินตามถนนคนเดินไป รร. | สำรอง: Didi ประมาณ 10-15 นาที (ปักหมุดรับ/ส่งที่ถนนที่รถเข้าได้)",
+     "amap": "",
+     "tiktok": "",
+     "extraLinks": [],
+     "done": false
     }
    ]
   },
