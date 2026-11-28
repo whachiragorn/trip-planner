@@ -864,22 +864,22 @@
   {
    "id": "b1",
    "label": "ตั๋วเครื่องบิน",
-   "amount": 0
+   "amount": 12197
   },
   {
    "id": "b2",
    "label": "โรงแรม",
-   "amount": 0
+   "amount": 5658.16
   },
   {
    "id": "b3",
-   "label": "ตั๋วเข้า Disney + Photopass",
-   "amount": 0
+   "label": "ตั๋วเข้า Disney (ประเมิน ยังไม่รวม Photopass)",
+   "amount": 2760
   },
   {
    "id": "b5",
-   "label": "ค่ารถเข้าเมือง Maglev + Metro",
-   "amount": 0
+   "label": "ค่ารถเข้าเมือง/ไปสนามบิน Maglev + Metro (ประเมิน)",
+   "amount": 300
   },
   {
    "id": "b6",
