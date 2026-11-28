@@ -25,3 +25,20 @@ python3 server.py 8000
    - **Environment:** `Python 3`
    - **Start Command:** `python3 server.py`
 5. กด **Deploy Web Service**
+
+## ⚙️ Environment Variables (ตั้งใน Render → Environment)
+| ชื่อ | ค่า | ใช้ทำอะไร |
+|---|---|---|
+| `TRIP_PASSWORD` | รหัสผ่านของทริป | เปิดหน้า Login (ไม่ตั้ง = ไม่ต้องใส่รหัส) |
+| `GITHUB_TOKEN` | Fine-grained token | เก็บข้อมูลถาวรบน GitHub (ไม่ตั้ง = เก็บในไฟล์ ซึ่งหายเมื่อ Render deploy/พักเครื่อง) |
+| `GITHUB_REPO` | `whachiragorn/trip-planner` | repo ที่ใช้เก็บข้อมูล |
+| `GITHUB_BRANCH` | `data` (ค่าเริ่มต้น) | branch ที่เก็บ `trip.json` แยกจาก `main` เพื่อไม่ให้ Render deploy ทุกครั้งที่แก้ |
+
+### สร้าง GitHub token
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token
+2. Repository access: **Only select repositories** → `trip-planner`
+3. Permissions → Repository permissions → **Contents: Read and write**
+4. คัดลอก token ไปใส่ `GITHUB_TOKEN` ใน Render
+
+การแก้ไขบนเว็บจะถูกรวมเป็น commit ทุก ~3 วินาทีหลังแก้ล่าสุด ไปที่ branch `data` (ดูประวัติ/ย้อนกลับได้ใน GitHub)
+ตรวจสถานะได้ที่ `/api/status`

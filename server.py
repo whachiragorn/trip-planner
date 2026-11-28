@@ -10,13 +10,16 @@
   ถ้าไม่ตั้ง → เปิดได้เลยเหมือนเดิม
   ออกจากระบบ: เปิด /logout
 """
-import json, os, sys, shutil, time, hmac, hashlib
+import json, os, sys, shutil, time, hmac, hashlib, signal, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import parse_qs
+from github_store import GitHubStore
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, 'trip.json')
 LOGIN_PAGE = os.path.join(ROOT, 'login.html')
+# เก็บข้อมูลถาวรบน GitHub ถ้าตั้ง GITHUB_TOKEN (ดู github_store.py) — ไม่ตั้งก็ใช้ไฟล์ในเครื่องเหมือนเดิม
+STORE = GitHubStore(DATA)
 
 PASSWORD = os.environ.get('TRIP_PASSWORD', '')
 # key used to sign the login cookie; derived from the password so it survives restarts,
@@ -25,7 +28,7 @@ SECRET = (os.environ.get('SECRET_KEY') or ('trip:' + PASSWORD)).encode()
 COOKIE = 'trip_auth'
 MAX_AGE = 60 * 60 * 24 * 30  # 30 วัน
 TOKEN = hmac.new(SECRET, b'trip-planner-auth-v1', hashlib.sha256).hexdigest()
-PRIVATE = ('/server.py', '/procfile', '/requirements.txt', '/readme.md', '/login.html')
+PRIVATE = ('/server.py', '/github_store.py', '/procfile', '/requirements.txt', '/readme.md', '/login.html')
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -102,10 +105,9 @@ class Handler(SimpleHTTPRequestHandler):
         if not self._guard():
             return
         if r == '/api/trip':
-            if os.path.exists(DATA):
-                with open(DATA, encoding='utf-8') as f:
-                    return self._json(200, json.load(f))
-            return self._json(200, {})
+            return self._json(200, STORE.get() or {})
+        if r == '/api/status':
+            return self._json(200, STORE.status())
         return super().do_GET()
 
     def do_HEAD(self):
@@ -139,15 +141,21 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {'error': 'invalid json'})
         if os.path.exists(DATA):
             shutil.copy(DATA, DATA + '.bak')
-        tmp = DATA + '.tmp'
-        with open(tmp, 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, DATA)
-        return self._json(200, {'ok': True, 'saved': time.time()})
+        STORE.put(data)  # writes trip.json now, pushes to GitHub a few seconds later
+        return self._json(200, {'ok': True, 'saved': time.time(), 'storage': STORE.status()['storage']})
 
 
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get('PORT', 8000))
     print(f'🌏 Shanghai Trip → http://localhost:{port}  (Ctrl+C เพื่อหยุด)')
     print('🔒 เปิดใช้หน้า Login แล้ว' if PASSWORD else '🔓 ไม่มีรหัสผ่าน (ตั้ง TRIP_PASSWORD เพื่อเปิดหน้า Login)')
+    print('☁️ เก็บข้อมูลบน GitHub' if STORE.enabled else '💾 เก็บข้อมูลในไฟล์ trip.json (ตั้ง GITHUB_TOKEN เพื่อเก็บถาวรบน GitHub)', flush=True)
+
+    def _shutdown(*_):  # Render sends SIGTERM before sleeping/redeploying → save pending edits first
+        print('flushing pending changes…', flush=True)
+        STORE.flush()
+        sys.exit(0)
+    signal.signal(signal.SIGTERM, _shutdown)
+
+    threading.Thread(target=STORE.ensure_loaded, daemon=True).start()  # load from GitHub at startup without blocking
     ThreadingHTTPServer(('0.0.0.0', port), Handler).serve_forever()
