@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>เข้าสู่ระบบ · Shanghai Trip</title>
+  <meta name="theme-color" content="#b3202a" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      font-family: "Prompt", system-ui, sans-serif; color: #1f1d1b;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(224,169,59,.55), transparent 40%),
+        linear-gradient(135deg, #7d0f19 0%, #b3202a 55%, #d2452c 100%);
+    }
+    .card { width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 28px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.25); text-align: center; }
+    .logo { font-size: 2.6rem; }
+    .eyebrow { letter-spacing: .3em; font-size: .75rem; color: #b3202a; margin: 6px 0 0; }
+    h1 { margin: 4px 0 4px; font-size: 1.5rem; }
+    p.sub { margin: 0 0 20px; color: #8f8983; font-size: .9rem; }
+    input { width: 100%; border: 1px solid #ebe4dc; border-radius: 12px; padding: 12px 14px; font: inherit; background: #fcfbf9; margin-bottom: 12px; }
+    input:focus { outline: 2px solid rgba(179,32,42,.25); border-color: #b3202a; }
+    button { width: 100%; border: 0; border-radius: 12px; padding: 12px; font: inherit; font-weight: 600; background: #b3202a; color: #fff; cursor: pointer; }
+    button:hover { filter: brightness(1.05); }
+    .err { display: none; background: #fdecec; color: #c62828; border-radius: 10px; padding: 8px 10px; font-size: .85rem; margin-bottom: 12px; }
+    .err.show { display: block; }
+  </style>
+</head>
+<body>
+  <form class="card" method="POST" action="/login">
+    <div class="logo">🏮</div>
+    <p class="eyebrow">上海 · SHANGHAI</p>
+    <h1>Shanghai Trip 2026</h1>
+    <p class="sub">กรอกรหัสผ่านของทริปเพื่อเข้าดูแผนเที่ยว</p>
+    <div class="err" id="err">รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง</div>
+    <input type="password" name="password" placeholder="รหัสผ่าน" autocomplete="current-password" required autofocus />
+    <button type="submit">เข้าสู่ระบบ</button>
+  </form>
+  <script>
+    if (new URLSearchParams(location.search).has('e')) document.getElementById('err').classList.add('show');
+  </script>
+</body>
+</html>
