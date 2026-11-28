@@ -506,6 +506,25 @@
     }
   });
   $('#tripTitle').addEventListener('click', () => { if (isEditing()) editTrip(); });
+  const THEME_KEY = 'shanghai-theme';
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const btn = $('#themeToggle');
+    if (btn) {
+      btn.textContent = dark ? '☀️' : '🌙';
+      btn.setAttribute('aria-pressed', dark);
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#3b080e' : '#b3202a');
+  }
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  $('#themeToggle')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+    toast(next === 'dark' ? '🌙 เปิดโหมดมืดแล้ว' : '☀️ เปิดโหมดสว่างแล้ว');
+  });
   $('#editToggle').addEventListener('click', (e) => {
     const on = document.body.classList.toggle('editing');
     e.currentTarget.setAttribute('aria-pressed', on);
