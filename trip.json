@@ -266,17 +266,6 @@
      "cn": "上海自然博物馆"
     },
     {
-     "id": "i50",
-     "time": "17:00",
-     "title": "Grace",
-     "note": "ทาร์ตไข่เจ้าดัง 📍ร้านอยู่ชั้น2 ใน ifc mall***พั้นอยากแวะซื้อกลับไทย\nย้ายมาแวะวันที่มา IFC (Day 2) ร้านอยู่ชั้น 2 ใน IFC Mall\nทาร์ตไข่ส่วนใหญ่เก็บได้ไม่นาน ถ้าจะเป็นของฝากกลับไทยควรถามอายุสินค้ากับร้าน (ตั้งแต่ Day 2 ถึงวันบินคือหลายวัน) ถ้าไม่ไหวก็ซื้อกินวันนั้นเลย",
-     "amap": "https://surl.amap.com/4bMobk1o7I5",
-     "tiktok": "https://vt.tiktok.com/ZSu8XycVf/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "GRACE BAKERY(上海国金中心店)"
-    },
-    {
      "id": "i29",
      "time": "17:20",
      "title": "แวะ disney store",
@@ -858,6 +847,17 @@
    "extraLinks": [],
    "done": false,
    "cn": "天安千树"
+  },
+  {
+   "id": "i50",
+   "time": "17:00",
+   "title": "Grace",
+   "note": "ทาร์ตไข่เจ้าดัง 📍ร้านอยู่ชั้น2 ใน ifc mall***พั้นอยากแวะซื้อกลับไทย\nย้ายมาแวะวันที่มา IFC (Day 2) ร้านอยู่ชั้น 2 ใน IFC Mall\nทาร์ตไข่ส่วนใหญ่เก็บได้ไม่นาน ถ้าจะเป็นของฝากกลับไทยควรถามอายุสินค้ากับร้าน (ตั้งแต่ Day 2 ถึงวันบินคือหลายวัน) ถ้าไม่ไหวก็ซื้อกินวันนั้นเลย",
+   "amap": "https://surl.amap.com/4bMobk1o7I5",
+   "tiktok": "https://vt.tiktok.com/ZSu8XycVf/",
+   "extraLinks": [],
+   "done": false,
+   "cn": "GRACE BAKERY(上海国金中心店)"
   }
  ],
  "budget": [
