@@ -266,17 +266,6 @@
      "cn": "上海自然博物馆"
     },
     {
-     "id": "i29",
-     "time": "17:20",
-     "title": "แวะ disney store",
-     "note": "🚶‍♂️อยู่ตรงวงเวียนหอไข่มุก\n*** ราคาเท่ากับที่ขายในดิสนีย์แลนด์ แต่ว่าของไม่เหมือนกัน\n⏰10:00 - 22:00\n🚗 เดินจาก IFC Mall ไปวงเวียนหอไข่มุก",
-     "amap": "https://surl.amap.com/4Or0uLq9A27t",
-     "tiktok": "https://vt.tiktok.com/ZSmWjv1Su/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "迪士尼旗舰店(陆家嘴店)"
-    },
-    {
      "id": "i28",
      "time": "18:00",
      "title": "จุดถ่ายรูป IFC Mall",
@@ -858,6 +847,17 @@
    "extraLinks": [],
    "done": false,
    "cn": "GRACE BAKERY(上海国金中心店)"
+  },
+  {
+   "id": "i29",
+   "time": "17:20",
+   "title": "แวะ disney store",
+   "note": "🚶‍♂️อยู่ตรงวงเวียนหอไข่มุก\n*** ราคาเท่ากับที่ขายในดิสนีย์แลนด์ แต่ว่าของไม่เหมือนกัน\n⏰10:00 - 22:00\n🚗 เดินจาก IFC Mall ไปวงเวียนหอไข่มุก",
+   "amap": "https://surl.amap.com/4Or0uLq9A27t",
+   "tiktok": "https://vt.tiktok.com/ZSmWjv1Su/",
+   "extraLinks": [],
+   "done": false,
+   "cn": "迪士尼旗舰店(陆家嘴店)"
   }
  ],
  "budget": [
