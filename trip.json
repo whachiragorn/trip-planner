@@ -266,17 +266,6 @@
      "cn": "上海自然博物馆"
     },
     {
-     "id": "i28",
-     "time": "18:00",
-     "title": "จุดถ่ายรูป IFC Mall",
-     "note": "📍didi ปักหมุดลง IFC mall (Northeast gate)\n📍กรณีไปรฟฟ Luijiazui subway Exit 6 (อ่านว่า ลู่-เจีย-จุ่ย)\n⏰ ตึกที่จะต้องถ่ายรูปคู่ด้วยเปิดไฟ6โมง ปิดไฟ4ทุ่ม กรณีอากาศหนาวปิด3ทุ่ม\nย้ายมา 18:00 เพื่อให้ได้รูปตอนตึกเปิดไฟแล้ว\n🚗 เดินกลับจาก Disney Store",
-     "amap": "https://surl.amap.com/jkUKdzI1qajU",
-     "tiktok": "https://vt.tiktok.com/ZSmW27R7R/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "上海国金中心商场(东北门)"
-    },
-    {
      "id": "i9",
      "time": "18:45",
      "title": "Yuyuan Garden (อวี้หยวน)",
@@ -858,6 +847,17 @@
    "extraLinks": [],
    "done": false,
    "cn": "迪士尼旗舰店(陆家嘴店)"
+  },
+  {
+   "id": "i28",
+   "time": "18:00",
+   "title": "จุดถ่ายรูป IFC Mall",
+   "note": "📍didi ปักหมุดลง IFC mall (Northeast gate)\n📍กรณีไปรฟฟ Luijiazui subway Exit 6 (อ่านว่า ลู่-เจีย-จุ่ย)\n⏰ ตึกที่จะต้องถ่ายรูปคู่ด้วยเปิดไฟ6โมง ปิดไฟ4ทุ่ม กรณีอากาศหนาวปิด3ทุ่ม\nย้ายมา 18:00 เพื่อให้ได้รูปตอนตึกเปิดไฟแล้ว\n🚗 เดินกลับจาก Disney Store",
+   "amap": "https://surl.amap.com/jkUKdzI1qajU",
+   "tiktok": "https://vt.tiktok.com/ZSmW27R7R/",
+   "extraLinks": [],
+   "done": false,
+   "cn": "上海国金中心商场(东北门)"
   }
  ],
  "budget": [
