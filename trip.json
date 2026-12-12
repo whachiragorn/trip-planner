@@ -139,17 +139,6 @@
      "done": false
     },
     {
-     "id": "i6",
-     "time": "22:00",
-     "title": "แวะกินขนมร้าน Butterful & creamorous",
-     "note": "*** ย้ายมาหลังตลาดคริสต์มาส เช็กเวลาปิดร้านก่อน (ถ้าปิดแล้วซื้อวันอื่นแทนได้)\nร้านอยู่ตรง West Nanjing station exit 4\nแวะของหวานหลังมื้อเย็น Xie Sanbao (ร้านอยู่สถานีเดียวกัน ทางออก 1 กับ 4) ซื้อกลับไปกินที่ รร. ก็ได้\n🚗 เดินในสถานี Nanjing West Rd",
-     "amap": "https://surl.amap.com/dr58saR9BA",
-     "tiktok": "https://www.tiktok.com/@larkpuapaichim/video/7601146100807994632?q=Butterful%20%26%20creamorous&t=1771169275623",
-     "extraLinks": [],
-     "done": false,
-     "cn": "Butterful&Creamorous黄油与面包(南京西路店)"
-    },
-    {
      "id": "i58",
      "time": "22:15",
      "title": "กลับ รร ไปนอนจ้า",
@@ -620,9 +609,9 @@
     },
     {
      "id": "i45",
-     "time": "20:45",
+     "time": "19:45",
      "title": "เดินเล่น The Bund",
-     "note": "📍Customer house (หอนาฬิกา)\n***ไฟปิด 22:00\n🚗 ตลาดคริสต์มาส → Bund (หอนาฬิกา) — แนะนำ: เดินประมาณ 12-15 นาที | สำรอง: Didi ระยะสั้น (ค่ำวันเสาร์รถติด ถนนใกล้ Bund มีเขตห้ามรถ)",
+     "note": "📍 Customer house (หอนาฬิกา)\n*** ไฟปิด 22:00 (มาถึง ~19:45 เดินถ่ายรูปชิลๆ ไม่ต้องรีบ)\n🚗 ห้าง Mosaic (Dong Sheng) → The Bund — แนะนำ: เดินตรงตามถนนคนเดินหนานจิงตะวันออก ~10-12 นาที",
      "amap": "https://surl.amap.com/irYLRam2896",
      "tiktok": "https://vt.tiktok.com/ZSud1asXf/",
      "extraLinks": [],
@@ -631,7 +620,7 @@
     },
     {
      "id": "imx09kzzih30l",
-     "time": "21:15",
+     "time": "20:45",
      "title": "แวะซื้อของฝาก 🛍️ ถนนนานกิง",
      "cn": "上海市第一食品商店(南京东路店)",
      "note": "ตัวเลือกที่เจอ (ยังไม่ได้ตัดสินใจ รอเพิ่มร้านเพิ่มเติม):\n- 上海市第一食品商店 (Shanghai No.1 Food Store) 720 Nanjing Rd Pedestrian St เปิด 09:30-22:00 ขนมของฝากขายเป็นกิโล เช็กราคาที่ชั่งและเงินทอนก่อนจ่าย\n- Shanghai No.1 Department Store 830 Nanjing Rd Pedestrian St เปิด 09:30-22:00 อยู่ใกล้โรงแรม\nร้านปิด 22:00 ควรไปถึงก่อน 21:30\n🚗 เดินกลับจาก Bund ตามถนนคนเดินนานกิง (ผ่านร้านระหว่างทางกลับโรงแรมพอดี)",
@@ -902,6 +891,17 @@
    "extraLinks": [],
    "done": false,
    "cn": "路易威登 非凡之旅"
+  },
+  {
+   "id": "i6",
+   "time": "",
+   "title": "แวะกินขนมร้าน Butterful & creamorous",
+   "note": "*** ย้ายมาหลังตลาดคริสต์มาส เช็กเวลาปิดร้านก่อน (ถ้าปิดแล้วซื้อวันอื่นแทนได้)\nร้านอยู่ตรง West Nanjing station exit 4\nแวะของหวานหลังมื้อเย็น Xie Sanbao (ร้านอยู่สถานีเดียวกัน ทางออก 1 กับ 4) ซื้อกลับไปกินที่ รร. ก็ได้\n🚗 เดินในสถานี Nanjing West Rd",
+   "amap": "https://surl.amap.com/dr58saR9BA",
+   "tiktok": "https://www.tiktok.com/@larkpuapaichim/video/7601146100807994632?q=Butterful%20%26%20creamorous&t=1771169275623",
+   "extraLinks": [],
+   "done": false,
+   "cn": "Butterful&Creamorous黄油与面包(南京西路店)"
   }
  ],
  "budget": [
