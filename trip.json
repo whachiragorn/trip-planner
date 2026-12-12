@@ -608,10 +608,21 @@
      "cn": "東盛自助料理(悦荟广场店)"
     },
     {
+     "id": "i_d4_ifc",
+     "time": "19:30",
+     "title": "ห้าง IFC Mall + จุดถ่ายรูป Lujiazui 🏙️ (ฝั่งหอไข่มุก)",
+     "cn": "上海国金中心商场(东北门)",
+     "note": "📍 สถานี Lujiazui (陆家嘴) ทางออก 6 · ห้างเปิดถึง 22:00\n📸 จุดถ่ายรูปคู่ตึก 3 ตึก (IFC Northeast Gate) — ไฟเปิดถึง 22:00 (ถ้าอากาศหนาวอาจปิด 21:00 แนะนำถ่ายก่อนเลย!)\n✨ แวะเพิ่มได้ใกล้ๆ กัน:\n- ทาร์ตไข่ Grace (ชั้น 2 ใน IFC Mall)\n- Disney Store สาขาหอไข่มุก (วงเวียนหอไข่มุก เปิดถึง 22:00)\n🚗 ห้าง Mosaic (Dong Sheng) → IFC Mall — แนะนำ: นั่งรถไฟฟ้า Line 2 จากสถานี East Nanjing Rd ไปลงสถานี Lujiazui แค่ 1 สถานี (~3 นาที) ออก Exit 6 ถึงห้างเลย ไม่ต้องรถติดข้ามแม่น้ำ!",
+     "amap": "https://surl.amap.com/jkUKdzI1qajU",
+     "tiktok": "https://vt.tiktok.com/ZSmW27R7R/",
+     "extraLinks": [],
+     "done": false
+    },
+    {
      "id": "i45",
-     "time": "19:45",
+     "time": "20:45",
      "title": "เดินเล่น The Bund",
-     "note": "📍 Customer house (หอนาฬิกา)\n*** ไฟปิด 22:00 (มาถึง ~19:45 เดินถ่ายรูปชิลๆ ไม่ต้องรีบ)\n🚗 ห้าง Mosaic (Dong Sheng) → The Bund — แนะนำ: เดินตรงตามถนนคนเดินหนานจิงตะวันออก ~10-12 นาที",
+     "note": "📍 Customer house (หอนาฬิกา)\n*** ไฟปิด 22:00 (เดินชมวิวและถ่ายรูปได้ ~30 นาที)\n🚗 IFC Mall (Lujiazui) → The Bund — แนะนำ: นั่งรถไฟฟ้า Line 2 จากสถานี Lujiazui กลับมาลงสถานี East Nanjing Rd แค่ 1 สถานี (~3 นาที) แล้วเดินไปริมแม่น้ำ ~5-7 นาที",
      "amap": "https://surl.amap.com/irYLRam2896",
      "tiktok": "https://vt.tiktok.com/ZSud1asXf/",
      "extraLinks": [],
@@ -620,7 +631,7 @@
     },
     {
      "id": "imx09kzzih30l",
-     "time": "20:45",
+     "time": "21:20",
      "title": "แวะซื้อของฝาก 🛍️ ถนนนานกิง",
      "cn": "上海市第一食品商店(南京东路店)",
      "note": "ตัวเลือกที่เจอ (ยังไม่ได้ตัดสินใจ รอเพิ่มร้านเพิ่มเติม):\n- 上海市第一食品商店 (Shanghai No.1 Food Store) 720 Nanjing Rd Pedestrian St เปิด 09:30-22:00 ขนมของฝากขายเป็นกิโล เช็กราคาที่ชั่งและเงินทอนก่อนจ่าย\n- Shanghai No.1 Department Store 830 Nanjing Rd Pedestrian St เปิด 09:30-22:00 อยู่ใกล้โรงแรม\nร้านปิด 22:00 ควรไปถึงก่อน 21:30\n🚗 เดินกลับจาก Bund ตามถนนคนเดินนานกิง (ผ่านร้านระหว่างทางกลับโรงแรมพอดี)",
@@ -814,17 +825,6 @@
    "extraLinks": [],
    "done": false,
    "cn": "迪士尼旗舰店(陆家嘴店)"
-  },
-  {
-   "id": "i28",
-   "time": "18:00",
-   "title": "จุดถ่ายรูป IFC Mall",
-   "note": "📍didi ปักหมุดลง IFC mall (Northeast gate)\n📍กรณีไปรฟฟ Luijiazui subway Exit 6 (อ่านว่า ลู่-เจีย-จุ่ย)\n⏰ ตึกที่จะต้องถ่ายรูปคู่ด้วยเปิดไฟ6โมง ปิดไฟ4ทุ่ม กรณีอากาศหนาวปิด3ทุ่ม\nย้ายมา 18:00 เพื่อให้ได้รูปตอนตึกเปิดไฟแล้ว\n🚗 เดินกลับจาก Disney Store",
-   "amap": "https://surl.amap.com/jkUKdzI1qajU",
-   "tiktok": "https://vt.tiktok.com/ZSmW27R7R/",
-   "extraLinks": [],
-   "done": false,
-   "cn": "上海国金中心商场(东北门)"
   },
   {
    "id": "imxeycmtcozx7",
