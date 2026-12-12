@@ -87,7 +87,7 @@
      "id": "i2",
      "time": "18:00",
      "title": "เช็คอิน โรงแรมเว่ยถิง อาร์ (ถนนคนเดินหนานจิง สถานีจัตุรัสประชาชน)",
-     "note": "เช็คอิน เก็บกระเป๋า พักผ่อนแป๊บนึง\n🚗 ออกจาก รร. ราว 18:30 นั่งรถไฟฟ้า Line 2 จาก People's Square ไป Nanjing West Rd (1 สถานี) ไป Starbucks Reserve | สำรอง: Didi",
+     "note": "เช็คอิน เก็บกระเป๋า พักผ่อนแป๊บนึง แล้วออกไปกินข้าวเย็น Xie Sanbao (สาขา 天津路513号 อยู่ใกล้โรงแรม เดินไปได้ ~5-8 นาที)",
      "amap": "",
      "tiktok": "https://www.tiktok.com/@kunlarat99/video/7705329385078885650?is_from_webapp=1&sender_device=pc&web_id=7650404374317139463",
      "extraLinks": [],
@@ -95,32 +95,10 @@
      "cn": "唯庭R酒店(南京路步行街人民广场站店)"
     },
     {
-     "id": "i7",
-     "time": "18:45",
-     "title": "Starbucks Coffee Zhenxuan (Shanghai Torrefaction Workshop)",
-     "note": "🚶‍♂️เดินจาก B&C มาได้อยู่ใกล้ๆ *** แวะถ่ายรูปลงสตอรี่ เดินดูโรงคั่วกาแฟชิวๆ\n⏰ เปิด 09:00-23:00 (ข้อมูลจาก Google) อยู่ 789 Nanjing West Rd\n🚗 จาก รร. — แนะนำ: รถไฟฟ้า Line 2 People's Square → Nanjing West Rd (1 สถานี) | สำรอง: Didi",
-     "amap": "https://surl.amap.com/1Yl1wNbzBgqf",
-     "tiktok": "https://vt.tiktok.com/ZSuYqe4t7/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "星巴克臻选上海烘焙工坊"
-    },
-    {
-     "id": "i8",
-     "time": "19:10",
-     "title": "LOUIS VUITTON Feifan Zhilv Exhibition",
-     "note": "🚶‍♂️เดินจาก Starbuck มาได้ ***แวะถ่ายรูปลงสตอรี่\n🚗 เดินจาก Starbucks Reserve (อยู่ติดกัน) แวะถ่ายรูปสั้นๆ ก่อนไปกินข้าว 19:30",
-     "amap": "https://surl.amap.com/2DVTtdz1u3pU",
-     "tiktok": "https://vt.tiktok.com/ZSuYVXs5G/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "路易威登 非凡之旅"
-    },
-    {
      "id": "i10",
-     "time": "19:30",
+     "time": "18:30",
      "title": "กินข้าวเย็น Xie Sanbao (บะหมี่มันปู)",
-     "note": "📍พิกัด Nanjing West Road Station exit1\n🍜เมนูที่ควรกิน\n- บะหมี่มันปู/ข้าวราดมันปู (แบ่งกิน เพราะเลี่ยน)ชาม 99¥\n- ข้าวมันปู+กุ้งล้อบสเตอร์ 118¥\n-เสี่ยวหลงเปาปู\n🚗 เดินจาก Starbucks Reserve/LV ไม่ไกล (อยู่แถวสถานี Nanjing West Rd)",
+     "note": "📍พิกัด Nanjing West Road Station exit1\n🍜เมนูที่ควรกิน\n- บะหมี่มันปู/ข้าวราดมันปู (แบ่งกิน เพราะเลี่ยน)ชาม 99¥\n- ข้าวมันปู+กุ้งล้อบสเตอร์ 118¥\n-เสี่ยวหลงเปาปู\n🚗 เดินจาก Starbucks Reserve/LV ไม่ไกล (อยู่แถวสถานี Nanjing West Rd)\n📍 สาขา 天津路513号 อยู่ใกล้โรงแรม เดินไปได้ (~5-8 นาที)",
      "amap": "https://surl.amap.com/3g2vu8rcc3iz",
      "tiktok": "https://vt.tiktok.com/ZSmCdSK5a/",
      "extraLinks": [],
@@ -880,6 +858,28 @@
    "extraLinks": [],
    "done": false,
    "cn": "陶陶居(新世界城店)"
+  },
+  {
+   "id": "i7",
+   "time": "18:45",
+   "title": "Starbucks Coffee Zhenxuan (Shanghai Torrefaction Workshop)",
+   "note": "🚶‍♂️เดินจาก B&C มาได้อยู่ใกล้ๆ *** แวะถ่ายรูปลงสตอรี่ เดินดูโรงคั่วกาแฟชิวๆ\n⏰ เปิด 09:00-23:00 (ข้อมูลจาก Google) อยู่ 789 Nanjing West Rd\n🚗 จาก รร. — แนะนำ: รถไฟฟ้า Line 2 People's Square → Nanjing West Rd (1 สถานี) | สำรอง: Didi",
+   "amap": "https://surl.amap.com/1Yl1wNbzBgqf",
+   "tiktok": "https://vt.tiktok.com/ZSuYqe4t7/",
+   "extraLinks": [],
+   "done": false,
+   "cn": "星巴克臻选上海烘焙工坊"
+  },
+  {
+   "id": "i8",
+   "time": "19:10",
+   "title": "LOUIS VUITTON Feifan Zhilv Exhibition",
+   "note": "🚶‍♂️เดินจาก Starbuck มาได้ ***แวะถ่ายรูปลงสตอรี่\n🚗 เดินจาก Starbucks Reserve (อยู่ติดกัน) แวะถ่ายรูปสั้นๆ ก่อนไปกินข้าว 19:30",
+   "amap": "https://surl.amap.com/2DVTtdz1u3pU",
+   "tiktok": "https://vt.tiktok.com/ZSuYVXs5G/",
+   "extraLinks": [],
+   "done": false,
+   "cn": "路易威登 非凡之旅"
   }
  ],
  "budget": [
