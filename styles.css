@@ -246,3 +246,14 @@ body.editing .hero h1 { outline: 2px dashed rgba(255,255,255,.5); outline-offset
 [data-theme="dark"] .field textarea,
 [data-theme="dark"] .field select { background: #141311; color: var(--ink); border-color: var(--line); }
 [data-theme="dark"] .toast { background: #f3eee9; color: #121110; }
+
+/* ---------- Trip Map ---------- */
+.map-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.map-filters::-webkit-scrollbar { display: none; }
+.map-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
+.map-svg { width: 100%; min-width: 580px; height: auto; display: block; user-select: none; }
+.map-pin { cursor: pointer; transition: opacity .2s; }
+.map-pin:hover circle { stroke-width: 3; }
+.map-info { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.map-info h4 { margin: 0; font-size: 1rem; }
+.map-info p { margin: 0; font-size: .88rem; color: var(--ink-2); }

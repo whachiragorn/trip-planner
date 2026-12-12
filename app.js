@@ -100,7 +100,7 @@
   function renderTabs() {
     const tabs = [{ k: 'overview', t: 'ภาพรวม', s: 'Overview' }]
       .concat(state.days.map((d, i) => { const dt = dayDate(i); return { k: 'day' + i, t: `Day ${i + 1}`, s: `${TH_DOW[dt.getDay()]} ${dt.getDate()} ${TH_MON[dt.getMonth()]}` }; }))
-      .concat([{ k: 'ideas', t: 'ไอเดียสำรอง', s: `${state.ideas.length} ที่` }, { k: 'money', t: 'ค่าใช้จ่าย', s: 'Budget' }, { k: 'tips', t: 'ทิปส์', s: 'Tips' }]);
+      .concat([{ k: 'map', t: 'แผนที่', s: 'Map 🗺️' }, { k: 'ideas', t: 'ไอเดียสำรอง', s: `${state.ideas.length} ที่` }, { k: 'money', t: 'ค่าใช้จ่าย', s: 'Budget' }, { k: 'tips', t: 'ทิปส์', s: 'Tips' }]);
     const cur = view === 'day' ? 'day' + dayIdx : view;
     $('#tabs').innerHTML = tabs.map((t) => `<button class="tab ${t.k === cur ? 'active' : ''}" data-tab="${t.k}">${t.t}<small>${t.s}</small></button>`).join('');
   }
@@ -274,10 +274,108 @@
       <button class="btn add edit-only" style="margin-top:12px" data-act="add-tip">＋ เพิ่มทิปส์</button>`;
   }
 
+  /* ---------------- Trip Map ---------------- */
+  let mapDay = 'all';
+  let mapPin = null;
+  const MAP_DAYS = [
+    { id: 'all', label: 'ทั้งหมด 5 วัน', color: '#b3202a', summary: 'กดเลือกวันด้านบน หรือแตะที่จุดหมุดเพื่อดูชื่อจีนและค้นใน Amap (โรงแรมอยู่ศูนย์กลาง Line 2 พอดี)' },
+    { id: 1, label: 'Day 1 · 16 ธ.ค.', color: '#e05252', summary: 'PVG → เช็คอิน รร. → Xie Sanbao → ตลาดคริสต์มาส → ถนนหนานจิง / New World City' },
+    { id: 2, label: 'Day 2 · 17 ธ.ค.', color: '#2b7de9', summary: 'North Bund → Postal/Peninsula → Rou Rou Dami → พิพิธภัณฑ์ → แต่งชุดจีน Yuyuan → Long Time Ago' },
+    { id: 3, label: 'Day 3 · 18 ธ.ค.', color: '#9c56d9', summary: 'รร. → โจ๊กเช้า → Didi ไป Shanghai Disneyland เต็มวัน (08:00–21:40)' },
+    { id: 4, label: 'Day 4 · 19 ธ.ค.', color: '#d9822b', summary: 'วัดหลงหัว → Wukang/Anfu → เชฟเฟย/Xintiandi → พัก รร. → Dong Sheng → IFC (Lujiazui) → The Bund' },
+    { id: 5, label: 'Day 5 · 20 ธ.ค.', color: '#2f8f5b', summary: 'เช็คเอาท์ → วัด Jing\'an + Maotou → Cloud Nine + 陶陶居 (Line 2 ตรง) → รับกระเป๋า รร. → PVG' },
+  ];
+  const MAP_NODES = {
+    hotel:     { x: 365, y: 165, label: '🏨 โรงแรมเว่ยถิง อาร์', dx: 0, dy: -16, anchor: 'middle', cn: '唯庭R酒店(南京路步行街人民广场站店)', detail: 'ศูนย์กลางทริป · ติดถนนคนเดินหนานจิง & Metro Line 2' },
+    cloud9:    { x: 70,  y: 165, label: 'Cloud Nine + 陶陶居', dx: 0, dy: 20, anchor: 'middle', cn: '龙之梦城市生活中心(长宁店)', detail: 'Day 5 (13:00–16:00) · Line 2 สถานี Zhongshan Park' },
+    jingan:    { x: 185, y: 165, label: 'วัด Jing\'an + Maotou', dx: 0, dy: -14, anchor: 'middle', cn: '静安寺', detail: 'Day 5 (10:30–12:30) · Line 2 สถานี Jing\'an Temple' },
+    museum:    { x: 280, y: 128, label: 'พิพิธภัณฑ์ธรรมชาติ', dx: -8, dy: -12, anchor: 'end', cn: '上海自然博物馆', detail: 'Day 2 (14:00) · Line 13 Natural History Museum' },
+    nwc:       { x: 335, y: 185, label: 'New World / First Dept.', dx: -6, dy: 16, anchor: 'end', cn: '上海新世界城', detail: 'Day 1 New World City (21:15) · Day 2 Long Time Ago First Dept. Store (20:00)' },
+    raffles:   { x: 375, y: 196, label: 'Raffles (Rou Rou)', dx: 10, dy: 12, anchor: 'start', cn: '肉肉大米(来福士广场店)', detail: 'Day 2 (12:15) Rou Rou Dami ชั้น 6 + ชานมอาม่าชั้น 1' },
+    nanjing:   { x: 440, y: 165, label: 'หนานจิง / Mosaic / Xie', dx: 0, dy: -14, anchor: 'middle', cn: '南京路步行街', detail: 'Day 1 Xie Sanbao & หนานจิง · Day 4 Dong Sheng (ห้าง Mosaic)' },
+    xmas:      { x: 492, y: 126, label: '🎄 ตลาดคริสต์มาส', dx: -10, dy: -6, anchor: 'end', cn: '圆明园路步行街', detail: 'Day 1 (19:45) · ติด The Bund เดินถึงกันแค่ 200 ม.' },
+    bund:      { x: 500, y: 165, label: '🌊 The Bund', dx: -8, dy: 18, anchor: 'end', cn: '上海外滩 海关大楼', detail: 'Day 4 (20:45) เดินชมไฟ/จ้างช่างภาพ · Day 1 แวะชะโงกได้' },
+    north:     { x: 505, y: 48,  label: 'North Bund / Hongkou', dx: -12, dy: 4, anchor: 'end', cn: '北外滩滨江绿地', detail: 'Day 2 (09:00–09:30) ถ่ายรูปไข่สีเงิน + สะพานหงโข่ง' },
+    postal:    { x: 472, y: 86,  label: 'Rei / Postal / Peninsula', dx: -12, dy: 4, anchor: 'end', cn: '上海邮政博物馆', detail: 'Day 2 (10:30–11:45) เดินเลียบคลองซูโจวต่อกันได้เลย' },
+    yuyuan:    { x: 482, y: 232, label: '🏮 Yuyuan (แต่งชุดจีน)', dx: -10, dy: 5, anchor: 'end', cn: '豫园商城(2号门)', detail: 'Day 2 (16:30–19:30) แต่งชุดจีนถ่ายรูปตอนเปิดไฟ' },
+    ifc:       { x: 605, y: 165, label: '🏙️ IFC Mall (Lujiazui)', dx: 0, dy: -15, anchor: 'middle', cn: '上海国金中心商场(东北门)', detail: 'Day 4 (19:30) · Line 2 จาก East Nanjing Rd แค่ 1 สถานี (~3 นาที)' },
+    xintiandi: { x: 315, y: 245, label: 'Xintiandi (เชฟเฟย) + GM', dx: 0, dy: 18, anchor: 'middle', cn: '费大厨辣椒炒肉(新天地广场店)', detail: 'Day 4 (12:45–15:30) เชฟเฟย + ชานมอาม่า + Gentle Monster + Bao\'s' },
+    wukang:    { x: 205, y: 235, label: 'Wukang + Anfu Rd', dx: -10, dy: 4, anchor: 'end', cn: '武康大楼', detail: 'Day 4 (09:30–12:30) Matcha, 13DE, Wiggle Wiggle, ของฝาก' },
+    longhua:   { x: 175, y: 300, label: 'วัดหลงหัว', dx: 12, dy: 4, anchor: 'start', cn: '龙华寺', detail: 'Day 4 (08:00) ไหว้พระ + กินบะหมี่เจ' },
+    disney:    { x: 665, y: 286, label: '🏰 Disneyland', dx: 0, dy: 18, anchor: 'middle', cn: '迪士尼地铁站3号口', detail: 'Day 3 (08:00–21:40) · Didi ~1 ชม. จาก รร.' },
+    pvg:       { x: 705, y: 212, label: '✈️ สนามบิน PVG', dx: -4, dy: -14, anchor: 'end', cn: '浦东国际机场T1航站楼', detail: 'Day 1 ขาเข้า (FM842 · Maglev+Line 2) · Day 5 ขากลับ (MU547)' },
+  };
+  const MAP_ROUTES = {
+    1: ['pvg', 'hotel', 'nanjing', 'xmas', 'nanjing', 'nwc', 'hotel'],
+    2: ['hotel', 'north', 'postal', 'raffles', 'museum', 'yuyuan', 'nwc', 'hotel'],
+    3: ['hotel', 'disney', 'hotel'],
+    4: ['hotel', 'longhua', 'wukang', 'xintiandi', 'hotel', 'nanjing', 'ifc', 'bund', 'hotel'],
+    5: ['hotel', 'jingan', 'cloud9', 'hotel', 'pvg'],
+  };
+  function renderMap() {
+    const activeNodes = new Set(['hotel']);
+    const daysToDraw = mapDay === 'all' ? [1, 2, 3, 4, 5] : [mapDay];
+    const routesSvg = daysToDraw.map((dId) => {
+      const dayObj = MAP_DAYS.find((x) => x.id === dId);
+      const pts = MAP_ROUTES[dId];
+      pts.forEach((k) => activeNodes.add(k));
+      const dStr = pts.map((k, i) => `${i === 0 ? 'M' : 'L'} ${MAP_NODES[k].x},${MAP_NODES[k].y}`).join(' ');
+      return `<path d="${dStr}" fill="none" stroke="${dayObj.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="${mapDay === 'all' ? '0.45' : '0.9'}" ${dId === 3 ? 'stroke-dasharray="5 4"' : ''} />`;
+    }).join('');
+    const pinsSvg = Object.entries(MAP_NODES).map(([k, n]) => {
+      const isHit = mapDay === 'all' || activeNodes.has(k);
+      const isHotel = k === 'hotel';
+      let fill = '#b3202a';
+      if (mapDay !== 'all' && !isHotel) fill = MAP_DAYS.find((x) => x.id === mapDay).color;
+      else if (!isHotel) {
+        for (const dId of [1, 2, 3, 4, 5]) { if (MAP_ROUTES[dId].includes(k)) { fill = MAP_DAYS.find((x) => x.id === dId).color; break; } }
+      }
+      return `<g class="map-pin" data-act="map-pin" data-id="${k}" opacity="${isHit ? '1' : '0.18'}">
+        <circle cx="${n.x}" cy="${n.y}" r="${isHotel ? 8 : 5.5}" fill="${fill}" stroke="var(--card)" stroke-width="${mapPin === k ? 3 : 2}" />
+        <text x="${n.x + (n.dx || 0)}" y="${n.y + (n.dy || 0)}" text-anchor="${n.anchor || 'middle'}" font-size="${isHotel ? 12.5 : 11.5}" font-weight="${isHotel ? 700 : 500}" fill="var(--ink)">${esc(n.label)}</text>
+      </g>`;
+    }).join('');
+    const curDay = MAP_DAYS.find((x) => x.id === mapDay);
+    const pinObj = mapPin ? MAP_NODES[mapPin] : null;
+    $('#view-map').innerHTML = `
+      <h2 class="section">🗺️ แผนที่เส้นทางทริป 5 วัน <span class="muted">เลื่อนซ้าย-ขวาได้</span></h2>
+      <div class="map-filters">
+        ${MAP_DAYS.map((d) => `<button class="tab ${d.id === mapDay ? 'active' : ''}" data-act="map-day" data-id="${d.id}">${d.label}</button>`).join('')}
+      </div>
+      <div class="map-wrap">
+        <svg viewBox="0 0 760 330" class="map-svg" role="img" aria-label="แผนที่ทริปเซี่ยงไฮ้ 5 วัน">
+          <text x="16" y="22" font-size="11.5" font-weight="600" fill="var(--muted)">ฝั่งผู่ซี (Puxi · เมืองเก่า/ช้อปปิ้ง)</text>
+          <text x="585" y="22" font-size="11.5" font-weight="600" fill="var(--muted)">ฝั่งผู่ตง (Pudong)</text>
+          <path d="M 0,118 Q 160,115 270,112 T 465,104 L 520,108" fill="none" stroke="#3b82f6" stroke-width="7" opacity="0.22" stroke-linecap="round" />
+          <text x="200" y="106" font-size="11" fill="var(--muted)">คลองซูโจว</text>
+          <path d="M 555,0 C 545,65 510,115 518,175 C 526,235 552,275 538,330" fill="none" stroke="#3b82f6" stroke-width="26" opacity="0.22" />
+          <text x="528" y="168" font-size="11.5" font-weight="600" fill="#3b82f6" text-anchor="middle" transform="rotate(84 528 168)">แม่น้ำหวงผู่ (黄浦江)</text>
+          <path d="M 65,165 L 605,165 L 705,212" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 4" opacity="0.5" />
+          <text x="72" y="156" font-size="11.5" font-weight="600" fill="var(--green)">Metro Line 2 (สายสีเขียว)</text>
+          <line x1="365" y1="165" x2="495" y2="165" stroke="var(--gold)" stroke-width="5" opacity="0.3" stroke-linecap="round" />
+          ${routesSvg}${pinsSvg}
+        </svg>
+      </div>
+      <div class="card map-info">
+        ${pinObj ? `
+          <h4>${esc(pinObj.label)}</h4>
+          <p>${esc(pinObj.detail)}</p>
+          <div class="cn-bar">
+            <span class="cn-text">🇨🇳 ${esc(pinObj.cn)}</span>
+            <button type="button" class="btn-copy" data-copy="${esc(pinObj.cn)}">📋 คัดลอก</button>
+          </div>
+          <div class="links"><a class="link-btn amap-search" href="https://www.amap.com/search?query=${encodeURIComponent(pinObj.cn)}" target="_blank" rel="noopener">🔍 ค้นใน Amap</a></div>
+        ` : `
+          <h4>${esc(curDay.label)}</h4>
+          <p>${esc(curDay.summary)}</p>
+        `}
+      </div>`;
+  }
+
   function render() {
     renderHeader(); renderTabs();
     $$('.view').forEach((v) => v.classList.remove('active'));
-    ({ overview: renderOverview, day: renderDay, ideas: renderIdeas, money: renderMoney, tips: renderTips })[view]();
+    ({ overview: renderOverview, day: renderDay, map: renderMap, ideas: renderIdeas, money: renderMoney, tips: renderTips })[view]();
     $('#view-' + view).classList.add('active');
   }
 
@@ -500,6 +598,8 @@
         if (t) { t.done = !t.done; save(null); }
         break;
       }
+      case 'map-day': mapDay = id === 'all' ? 'all' : Number(id); mapPin = null; renderMap(); break;
+      case 'map-pin': mapPin = id; renderMap(); break;
       case 'edit-tip': editTip(id); break;
       case 'add-tip': editTip(); break;
       case 'del-tip': if (confirm('ลบทิปส์นี้?')) { state.tips = state.tips.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
