@@ -24,6 +24,13 @@
   let saveTimer;
 
   /* ---------------- Storage ---------------- */
+  function ensureExtras() {
+    const ex = window.TRIP_EXTRAS || {};
+    if (!Array.isArray(state.phrases)) state.phrases = clone(ex.phrases || []);
+    if (!Array.isArray(state.packing)) state.packing = clone(ex.packing || []);
+    if (!Array.isArray(state.shopping)) state.shopping = clone(ex.shopping || []);
+    if (!Array.isArray(state.bookings)) state.bookings = clone(ex.bookings || []);
+  }
   async function load() {
     try {
       const r = await fetch('api/trip', { cache: 'no-store' });
@@ -31,6 +38,7 @@
         mode = 'server';
         const data = await r.json();
         state = data && data.days ? data : clone(window.DEFAULT_TRIP);
+        ensureExtras();
         if (!data || !data.days) await persist();
         return;
       }
@@ -38,6 +46,7 @@
     mode = 'local';
     try { state = JSON.parse(localStorage.getItem(LS_KEY)); } catch (_) { state = null; }
     if (!state || !state.days) state = clone(window.DEFAULT_TRIP);
+    ensureExtras();
   }
   async function persist() {
     if (mode === 'server') {
@@ -100,7 +109,16 @@
   function renderTabs() {
     const tabs = [{ k: 'overview', t: 'ภาพรวม', s: 'Overview' }]
       .concat(state.days.map((d, i) => { const dt = dayDate(i); return { k: 'day' + i, t: `Day ${i + 1}`, s: `${TH_DOW[dt.getDay()]} ${dt.getDate()} ${TH_MON[dt.getMonth()]}` }; }))
-      .concat([{ k: 'map', t: 'แผนที่', s: 'Map 🗺️' }, { k: 'ideas', t: 'ไอเดียสำรอง', s: `${state.ideas.length} ที่` }, { k: 'money', t: 'ค่าใช้จ่าย', s: 'Budget' }, { k: 'tips', t: 'ทิปส์', s: 'Tips' }]);
+      .concat([
+        { k: 'map', t: 'แผนที่', s: 'Map 🗺️' },
+        { k: 'phrases', t: 'จีนง่ายๆ', s: 'โชว์จอ 🗣️' },
+        { k: 'packing', t: 'จัดกระเป๋า', s: `${state.packing.filter((x) => x.done).length}/${state.packing.length}` },
+        { k: 'shopping', t: 'ของฝาก', s: `${state.shopping.filter((x) => x.done).length}/${state.shopping.length}` },
+        { k: 'money', t: 'ค่าใช้จ่าย', s: 'Budget' },
+        { k: 'tips', t: 'ทิปส์', s: `${state.tips.filter((x) => x.done).length}/${state.tips.length}` },
+        { k: 'emergency', t: 'ฉุกเฉิน', s: 'SOS & จอง' },
+        { k: 'ideas', t: 'ไอเดียสำรอง', s: `${state.ideas.length} ที่` },
+      ]);
     const cur = view === 'day' ? 'day' + dayIdx : view;
     $('#tabs').innerHTML = tabs.map((t) => `<button class="tab ${t.k === cur ? 'active' : ''}" data-tab="${t.k}">${t.t}<small>${t.s}</small></button>`).join('');
   }
@@ -372,10 +390,157 @@
       </div>`;
   }
 
+  /* ---------------- Phrases / Packing / Shopping / Emergency ---------------- */
+  let phraseCat = 'all';
+  const HOTEL_TAXI_CN = '请带我去：唯庭R酒店(南京路步行街人民广场站店)';
+
+  function openBigCard(cn, th, sub) {
+    $('#bigcardTh').textContent = th || '';
+    $('#bigcardCn').textContent = cn || '';
+    $('#bigcardSub').textContent = sub || '';
+    $('#bigcardCopy').dataset.copy = cn || '';
+    $('#bigcard').hidden = false;
+  }
+  function closeBigCard() { $('#bigcard').hidden = true; }
+
+  function renderPhrases() {
+    const cats = [...new Set(state.phrases.map((p) => p.cat || 'ทั่วไป'))];
+    const list = phraseCat === 'all' ? state.phrases : state.phrases.filter((p) => (p.cat || 'ทั่วไป') === phraseCat);
+    $('#view-phrases').innerHTML = `
+      <h2 class="section">🗣️ จีนเอาตัวรอด <button class="btn small primary" data-act="add-phrase">＋ เพิ่มประโยค</button></h2>
+      <p class="muted" style="margin-top:-6px">แตะที่การ์ดเพื่อขยายตัวหนังสือจีนเต็มจอ ยื่นให้พนักงานหรือคนขับแท็กซี่อ่านได้เลย</p>
+      <div class="card taxi-card" style="margin-bottom:14px" data-act="big-hotel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="pill gold">🚕 แตะโชว์คนขับแท็กซี่กลับโรงแรม</span>
+          <span class="muted">แตะเพื่อขยายเต็มจอ ↗</span>
+        </div>
+        <div class="phrase-cn" style="margin-top:8px">${esc(HOTEL_TAXI_CN)}</div>
+        <div class="muted" style="margin-top:4px">${esc(state.hotel.name)}</div>
+      </div>
+      <div class="map-filters">
+        <button class="tab ${phraseCat === 'all' ? 'active' : ''}" data-act="phrase-cat" data-id="all">ทั้งหมด (${state.phrases.length})</button>
+        ${cats.map((c) => `<button class="tab ${phraseCat === c ? 'active' : ''}" data-act="phrase-cat" data-id="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+      <div class="grid two">
+        ${list.map((p) => `<div class="card phrase-card" data-act="big-phrase" data-id="${p.id}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+            <div style="font-weight:600">${esc(p.th)}</div>
+            <span class="pill">${esc(p.cat || 'ทั่วไป')}</span>
+          </div>
+          <div class="phrase-cn">${esc(p.cn)}</div>
+          ${p.pron ? `<div class="phrase-pron">อ่านว่า: ${esc(p.pron)}</div>` : ''}
+          <div class="phrase-foot">
+            <button type="button" class="btn-copy" data-copy="${esc(p.cn)}">📋 คัดลอก</button>
+            <span style="display:flex;gap:4px;align-items:center">
+              <span class="muted" style="font-size:.75rem">แตะขยายเต็มจอ</span>
+              <button type="button" class="icon-btn edit-only" data-act="edit-phrase" data-id="${p.id}">✏️</button>
+              <button type="button" class="icon-btn edit-only" data-act="del-phrase" data-id="${p.id}">🗑</button>
+            </span>
+          </div>
+        </div>`).join('')}
+      </div>`;
+  }
+
+  function renderPacking() {
+    const total = state.packing.length;
+    const done = state.packing.filter((x) => x.done).length;
+    const cats = [...new Set(state.packing.map((x) => x.cat || 'อื่นๆ'))];
+    $('#view-packing').innerHTML = `
+      <h2 class="section">🧳 เช็กลิสต์จัดกระเป๋า <button class="btn small primary" data-act="add-pack">＋ เพิ่มของ</button></h2>
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>จัดลงกระเป๋าแล้ว ${done} / ${total} รายการ</b>
+          <span class="muted">${total ? Math.round((done / total) * 100) : 0}%</span>
+        </div>
+        <div class="progress" style="height:8px;margin-top:8px"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div>
+      </div>
+      ${cats.map((c) => {
+        const items = state.packing.filter((x) => (x.cat || 'อื่นๆ') === c);
+        const cDone = items.filter((x) => x.done).length;
+        return `<h2 class="section" style="margin-top:18px;font-size:1rem">${esc(c)} <span class="muted">${cDone}/${items.length}</span></h2>
+          <div class="check-list">
+            ${items.map((x) => `<div class="check-row ${x.done ? 'done' : ''}">
+              <button class="check" data-act="toggle-pack" data-id="${x.id}" aria-pressed="${!!x.done}">${x.done ? '✓' : ''}</button>
+              <div class="check-body"><div class="check-main">${esc(x.label)}</div></div>
+              <div class="check-acts">
+                <button class="icon-btn" data-act="edit-pack" data-id="${x.id}">✏️</button>
+                <button class="icon-btn" data-act="del-pack" data-id="${x.id}">🗑</button>
+              </div>
+            </div>`).join('')}
+          </div>`;
+      }).join('')}`;
+  }
+
+  function renderShopping() {
+    const total = state.shopping.length;
+    const done = state.shopping.filter((x) => x.done).length;
+    $('#view-shopping').innerHTML = `
+      <h2 class="section">🛍️ ลิสต์ของฝาก & ช้อปปิ้ง <button class="btn small primary" data-act="add-shop">＋ เพิ่มรายการ</button></h2>
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>ซื้อครบแล้ว ${done} / ${total} รายการ</b>
+          <span class="muted">${total ? Math.round((done / total) * 100) : 0}%</span>
+        </div>
+        <div class="progress" style="height:8px;margin-top:8px"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div>
+      </div>
+      <div class="check-list">
+        ${state.shopping.length ? state.shopping.map((x) => `<div class="check-row ${x.done ? 'done' : ''}">
+          <button class="check" data-act="toggle-shop" data-id="${x.id}" aria-pressed="${!!x.done}">${x.done ? '✓' : ''}</button>
+          <div class="check-body">
+            <div class="check-main">${esc(x.name)} ${x.forWho ? `<span class="pill gold" style="margin-left:4px">${esc(x.forWho)}</span>` : ''}</div>
+            ${x.shop ? `<div class="check-meta">📍 ${esc(x.shop)}</div>` : ''}
+            ${x.note ? `<div class="check-meta">${esc(x.note)}</div>` : ''}
+          </div>
+          <div class="check-acts">
+            <button class="icon-btn" data-act="edit-shop" data-id="${x.id}">✏️</button>
+            <button class="icon-btn" data-act="del-shop" data-id="${x.id}">🗑</button>
+          </div>
+        </div>`).join('') : '<div class="card empty">ยังไม่มีรายการของฝาก — กด “＋ เพิ่มรายการ” ได้เลย</div>'}
+      </div>`;
+  }
+
+  function renderEmergency() {
+    const contacts = (window.TRIP_EXTRAS && window.TRIP_EXTRAS.emergency) || [];
+    $('#view-emergency').innerHTML = `
+      <h2 class="section">🚕 บัตรโชว์แท็กซี่กลับโรงแรม</h2>
+      <div class="card taxi-card" data-act="big-hotel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <b>${esc(state.hotel.name)}</b>
+          <span class="pill gold">แตะเพื่อขยายเต็มจอ ↗</span>
+        </div>
+        <div class="phrase-cn" style="margin-top:8px">${esc(HOTEL_TAXI_CN)}</div>
+        <div class="links" style="margin-top:10px">
+          <button type="button" class="btn-copy" data-copy="唯庭R酒店(南京路步行街人民广场站店)">📋 คัดลอกชื่อจีน รร.</button>
+          ${state.hotel.amap ? `<a class="link-btn amap" href="${esc(state.hotel.amap)}" target="_blank" rel="noopener">📍 เปิดใน Amap</a>` : ''}
+        </div>
+      </div>
+
+      <h2 class="section">🎫 สมุดรวมรหัสจอง (Booking Refs) <button class="btn small primary" data-act="add-bk">＋ เพิ่มรหัสจอง</button></h2>
+      <div class="grid two">
+        ${state.bookings.map((b) => `<div class="card">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">
+            <h4 style="margin:0">${esc(b.title)}</h4>
+            <span style="display:flex;gap:2px"><button class="icon-btn" data-act="edit-bk" data-id="${b.id}">✏️</button><button class="icon-btn" data-act="del-bk" data-id="${b.id}">🗑</button></span>
+          </div>
+          ${b.code ? `<div class="bk-code"><span>${esc(b.code)}</span><button type="button" class="btn-copy" data-copy="${esc(b.code)}">📋</button></div>` : '<div class="muted" style="margin-top:4px">ยังไม่ได้ใส่รหัส — กด ✏️ เพื่อกรอก</div>'}
+          ${b.note ? `<p class="item-note" style="margin-top:6px;font-size:.84rem">${linkify(b.note)}</p>` : ''}
+        </div>`).join('')}
+      </div>
+
+      <h2 class="section">🚨 เบอร์ฉุกเฉินสำคัญในเซี่ยงไฮ้</h2>
+      <div class="grid two">
+        ${contacts.map((c) => `<div class="card">
+          <h4 style="margin:0">${esc(c.icon)} ${esc(c.title)}</h4>
+          <a class="em-phone" href="tel:${esc(c.phone)}">📞 ${esc(c.display)}</a>
+          <p class="item-note" style="margin-top:6px;font-size:.84rem">${esc(c.note)}</p>
+        </div>`).join('')}
+      </div>`;
+  }
+
   function render() {
     renderHeader(); renderTabs();
     $$('.view').forEach((v) => v.classList.remove('active'));
-    ({ overview: renderOverview, day: renderDay, map: renderMap, ideas: renderIdeas, money: renderMoney, tips: renderTips })[view]();
+    ({ overview: renderOverview, day: renderDay, map: renderMap, phrases: renderPhrases, packing: renderPacking, shopping: renderShopping, ideas: renderIdeas, money: renderMoney, tips: renderTips, emergency: renderEmergency })[view]();
     $('#view-' + view).classList.add('active');
   }
 
@@ -510,6 +675,42 @@
       { name: 'link', label: 'ลิงก์', type: 'url', value: t.link },
     ], (v) => { Object.assign(t, v); if (!id) state.tips.push(t); save(); });
   }
+  function editPhrase(id) {
+    const p = id ? state.phrases.find((x) => x.id === id) : { id: uid('ph'), cat: '🍽️ สั่งอาหาร', th: '', cn: '', pron: '' };
+    const cats = ['🍽️ สั่งอาหาร', '🧋 ชานม & คาเฟ่', '🛍️ ช้อปปิ้ง', '🚕 เดินทาง & ทั่วไป'];
+    if (p.cat && !cats.includes(p.cat)) cats.push(p.cat);
+    openForm(id ? 'แก้ไขประโยค' : 'เพิ่มประโยคจีน', [
+      { name: 'cat', label: 'หมวด', type: 'select', value: p.cat, options: cats.map((c) => ({ v: c, t: c })) },
+      { name: 'th', label: 'ความหมาย (ภาษาไทย)', value: p.th, req: true, ph: 'เช่น ไม่ใส่ผงชูรส' },
+      { name: 'cn', label: 'ภาษาจีน (ตัวใหญ่สำหรับโชว์)', value: p.cn, req: true, ph: 'เช่น 不要味精' },
+      { name: 'pron', label: 'คำอ่านภาษาไทย (ไม่บังคับ)', value: p.pron, ph: 'เช่น ปู๋ เย่า เว่ย จิง' },
+    ], (v) => { Object.assign(p, v); if (!id) state.phrases.push(p); save(); });
+  }
+  function editPacking(id) {
+    const x = id ? state.packing.find((i) => i.id === id) : { id: uid('pk'), cat: '📄 เอกสาร & แอป', label: '', done: false };
+    const cats = ['📄 เอกสาร & แอป', '🧥 เสื้อผ้าหน้าหนาว (3–10°C)', '🔌 ไอที & อุปกรณ์', '💊 ยา & ของใช้ส่วนตัว', '📦 อื่นๆ'];
+    if (x.cat && !cats.includes(x.cat)) cats.push(x.cat);
+    openForm(id ? 'แก้ไขรายการจัดกระเป๋า' : 'เพิ่มของลงกระเป๋า', [
+      { name: 'cat', label: 'หมวดหมู่', type: 'select', value: x.cat, options: cats.map((c) => ({ v: c, t: c })) },
+      { name: 'label', label: 'ชื่อสิ่งของ', value: x.label, req: true, ph: 'เช่น แว่นกันแดด / คอนแทคเลนส์' },
+    ], (v) => { Object.assign(x, v); if (!id) state.packing.push(x); save(); });
+  }
+  function editShopping(id) {
+    const x = id ? state.shopping.find((i) => i.id === id) : { id: uid('sh'), name: '', shop: '', forWho: '', note: '', done: false };
+    openForm(id ? 'แก้ไขของฝาก' : 'เพิ่มรายการของฝาก / ช้อปปิ้ง', [
+      { name: 'name', label: 'ชื่อสินค้า / ของฝาก', value: x.name, req: true, ph: 'เช่น ชีสเค้ก Holiland' },
+      { row: [{ name: 'forWho', label: 'ซื้อฝากใคร / ของใคร', value: x.forWho, ph: 'เช่น แม่ / ออฟฟิศ / ตัวเอง' }, { name: 'shop', label: 'ซื้อที่ร้าน/ห้างไหน', value: x.shop, ph: 'เช่น Cloud Nine (Day 5)' }] },
+      { name: 'note', label: 'โน้ต (ราคา / จำนวน / สี)', value: x.note, ph: 'เช่น 2 กล่อง ~40¥' },
+    ], (v) => { Object.assign(x, v); if (!id) state.shopping.push(x); save(); });
+  }
+  function editBooking(id) {
+    const b = id ? state.bookings.find((i) => i.id === id) : { id: uid('bk'), title: '', code: '', note: '' };
+    openForm(id ? 'แก้ไขรหัสจอง' : 'เพิ่มรหัสจอง', [
+      { name: 'title', label: 'หัวข้อ', value: b.title, req: true, ph: 'เช่น ✈️ เที่ยวบิน FM842' },
+      { name: 'code', label: 'รหัสจอง / Booking Ref / เลขกรมธรรม์', value: b.code, ph: 'เช่น ABC123' },
+      { name: 'note', label: 'รายละเอียดเพิ่มเติม / เบอร์โทร', type: 'textarea', value: b.note },
+    ], (v) => { Object.assign(b, v); if (!id) state.bookings.push(b); save(); });
+  }
 
   function copyText(str) {
     if (!str) return;
@@ -542,6 +743,7 @@
 
   /* ---------------- Events ---------------- */
   document.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-close-big]') || ev.target === $('#bigcard')) return closeBigCard();
     const copyBtn = ev.target.closest('[data-copy]');
     if (copyBtn) {
       copyText(copyBtn.dataset.copy);
@@ -550,6 +752,7 @@
     const tab = ev.target.closest('[data-tab]');
     if (tab) return go(tab.dataset.tab);
     if (ev.target.closest('[data-close]') || ev.target === $('#modal')) return closeModal();
+    if (ev.target.closest('a')) return;
     const btn = ev.target.closest('[data-act]');
     if (!btn) return;
     const act = btn.dataset.act;
@@ -600,6 +803,27 @@
       }
       case 'map-day': mapDay = id === 'all' ? 'all' : Number(id); mapPin = null; renderMap(); break;
       case 'map-pin': mapPin = id; renderMap(); break;
+      case 'phrase-cat': phraseCat = id; renderPhrases(); break;
+      case 'big-hotel': openBigCard(HOTEL_TAXI_CN, state.hotel.name, 'กรุณาพาไปโรงแรมนี้ (ใกล้สถานี People\'s Square · ถนนคนเดินหนานจิง)'); break;
+      case 'big-phrase': {
+        const p = state.phrases.find((x) => x.id === id);
+        if (p) openBigCard(p.cn, p.th, p.pron ? `อ่านว่า: ${p.pron}` : '');
+        break;
+      }
+      case 'add-phrase': editPhrase(); break;
+      case 'edit-phrase': editPhrase(id); break;
+      case 'del-phrase': if (confirm('ลบประโยคนี้?')) { state.phrases = state.phrases.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
+      case 'toggle-pack': { const x = state.packing.find((i) => i.id === id); if (x) { x.done = !x.done; save(null); } break; }
+      case 'add-pack': editPacking(); break;
+      case 'edit-pack': editPacking(id); break;
+      case 'del-pack': if (confirm('ลบรายการนี้?')) { state.packing = state.packing.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
+      case 'toggle-shop': { const x = state.shopping.find((i) => i.id === id); if (x) { x.done = !x.done; save(null); } break; }
+      case 'add-shop': editShopping(); break;
+      case 'edit-shop': editShopping(id); break;
+      case 'del-shop': if (confirm('ลบรายการของฝากนี้?')) { state.shopping = state.shopping.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
+      case 'add-bk': editBooking(); break;
+      case 'edit-bk': editBooking(id); break;
+      case 'del-bk': if (confirm('ลบรหัสจองนี้?')) { state.bookings = state.bookings.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
       case 'edit-tip': editTip(id); break;
       case 'add-tip': editTip(); break;
       case 'del-tip': if (confirm('ลบทิปส์นี้?')) { state.tips = state.tips.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
@@ -631,7 +855,7 @@
     e.currentTarget.textContent = on ? '✅ เสร็จสิ้น' : '✏️ โหมดแก้ไข';
     toast(on ? 'เปิดโหมดแก้ไข — กดที่ชื่อทริปเพื่อแก้วันที่ได้' : 'ปิดโหมดแก้ไข');
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeBigCard(); } });
 
   $('#exportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -644,17 +868,17 @@
       const data = JSON.parse(await file.text());
       if (!data.days || !data.trip) throw new Error('bad');
       if (!confirm('แทนที่ข้อมูลปัจจุบันด้วยไฟล์นี้?')) return;
-      state = data; dayIdx = 0; save('นำเข้าข้อมูลแล้ว');
+      state = data; ensureExtras(); dayIdx = 0; save('นำเข้าข้อมูลแล้ว');
     } catch (_) { alert('ไฟล์ไม่ถูกต้อง'); }
     e.target.value = '';
   });
   $('#resetBtn').addEventListener('click', () => {
     if (!confirm('รีเซ็ตทุกอย่างกลับเป็นข้อมูลเริ่มต้น? (การแก้ไขทั้งหมดจะหายไป)')) return;
-    state = clone(window.DEFAULT_TRIP); dayIdx = 0; view = 'overview'; save('รีเซ็ตแล้ว');
+    state = clone(window.DEFAULT_TRIP); ensureExtras(); dayIdx = 0; view = 'overview'; save('รีเซ็ตแล้ว');
   });
 
   // keep in sync when another tab edits (local mode)
-  window.addEventListener('storage', (e) => { if (mode === 'local' && e.key === LS_KEY && e.newValue) { state = JSON.parse(e.newValue); render(); } });
+  window.addEventListener('storage', (e) => { if (mode === 'local' && e.key === LS_KEY && e.newValue) { state = JSON.parse(e.newValue); ensureExtras(); render(); } });
 
   load().then(() => {
     // open today's day automatically during the trip

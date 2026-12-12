@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="hero">
@@ -44,9 +44,13 @@
     <section id="view-overview" class="view"></section>
     <section id="view-day" class="view"></section>
     <section id="view-map" class="view"></section>
+    <section id="view-phrases" class="view"></section>
+    <section id="view-packing" class="view"></section>
+    <section id="view-shopping" class="view"></section>
     <section id="view-ideas" class="view"></section>
     <section id="view-money" class="view"></section>
     <section id="view-tips" class="view"></section>
+    <section id="view-emergency" class="view"></section>
   </main>
 
   <footer class="footer">
@@ -68,9 +72,21 @@
       <form id="modalForm"></form>
     </div>
   </div>
+  <div class="bigcard" id="bigcard" hidden>
+    <div class="bigcard-inner" role="dialog" aria-modal="true">
+      <div class="bigcard-th" id="bigcardTh"></div>
+      <div class="bigcard-cn" id="bigcardCn"></div>
+      <div class="bigcard-sub" id="bigcardSub"></div>
+      <div class="bigcard-actions">
+        <button type="button" class="btn primary" id="bigcardCopy">📋 คัดลอกภาษาจีน</button>
+        <button type="button" class="btn" data-close-big>ปิด (แตะตรงไหนก็ได้)</button>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
 
   <script src="data.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="extras.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
