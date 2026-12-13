@@ -1272,13 +1272,13 @@
    "id": "pk3",
    "cat": "📄 เอกสาร & แอป",
    "label": "กรอกใบ ตม. ออนไลน์ล่วงหน้า (เซฟ QR)",
-   "done": false
+   "done": true
   },
   {
    "id": "pk4",
    "cat": "📄 เอกสาร & แอป",
    "label": "บัตร Travel Card / YouTrip / บัตรเครดิต (ผูก Alipay & WeChat แล้ว)",
-   "done": false
+   "done": true
   },
   {
    "id": "pk5",
