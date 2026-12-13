@@ -214,9 +214,37 @@
       </div>
     </div>`;
   }
+  const OUTFITS = [
+    'outfits/day1.jpg',
+    'outfits/day2.jpg',
+    'outfits/day3.jpg',
+    'outfits/day4.jpg',
+    'outfits/day5.jpg',
+  ];
+  let lbIdx = 0;
+  function openOutfit(idx) {
+    if (idx < 0 || idx >= OUTFITS.length) return;
+    lbIdx = idx;
+    const d = state.days[idx];
+    const dt = dayDate(idx);
+    $('#lightboxTitle').textContent = `🧥 ชุดแต่งตัว Day ${idx + 1} · ${dt.getDate()} ${TH_MON[dt.getMonth()]}${d ? ` (${d.title})` : ''}`;
+    const img = $('#lightboxImg');
+    img.src = OUTFITS[idx];
+    img.alt = `ชุดแต่งตัว Day ${idx + 1}`;
+    $('#lbCount').textContent = `Day ${idx + 1} / ${OUTFITS.length}`;
+    $('#lbPrev').disabled = idx <= 0;
+    $('#lbNext').disabled = idx >= OUTFITS.length - 1;
+    $('#lightbox').hidden = false;
+  }
+  function closeLightbox() {
+    const lb = $('#lightbox');
+    if (lb) lb.hidden = true;
+  }
+
   function renderDay() {
     const d = state.days[dayIdx]; if (!d) return;
     const dt = dayDate(dayIdx);
+    const outfitSrc = OUTFITS[dayIdx];
     $('#view-day').innerHTML = `
       <div class="day-head">
         <div><div class="date">Day ${dayIdx + 1} · ${thDate(dt)}</div><h2>${esc(d.title)}</h2></div>
@@ -225,6 +253,15 @@
           <button class="btn small edit-only" data-act="sort-day">⏱ เรียงตามเวลา</button>
         </div>
       </div>
+      ${outfitSrc ? `
+      <div class="card outfit-card" data-act="open-outfit" data-id="${dayIdx}">
+        <img class="outfit-thumb" src="${outfitSrc}" alt="ชุดแต่งตัว Day ${dayIdx + 1}" loading="lazy" />
+        <div class="outfit-info">
+          <h4>🧥 รูปแต่งตัว Day ${dayIdx + 1}</h4>
+          <p>แตะเพื่อขยายดูเต็มจอ · เลื่อนดูชุดได้ครบทั้ง 5 วัน</p>
+        </div>
+        <span class="pill gold">ดูรูปใหญ่ ↗</span>
+      </div>` : ''}
       <div class="timeline">${d.items.length ? d.items.map((x) => itemCard(x, 'day')).join('') : '<div class="card empty">ยังไม่มีกิจกรรม</div>'}</div>
       <button class="btn add edit-only" data-act="add-item">＋ เพิ่มกิจกรรม</button>
       <div style="display:flex;justify-content:space-between;margin-top:18px">
@@ -454,6 +491,16 @@
         </div>
         <div class="progress" style="height:8px;margin-top:8px"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div>
       </div>
+      <h2 class="section" style="margin-top:14px;font-size:1rem">🧥 รูปแต่งตัว Day 1–5 <span class="muted">แตะเพื่อขยายดูเต็มจอ</span></h2>
+      <div class="outfit-grid">
+        ${OUTFITS.map((src, i) => {
+          const dt = dayDate(i);
+          return `<button type="button" class="outfit-tile" data-act="open-outfit" data-id="${i}">
+            <img src="${src}" alt="ชุดแต่งตัว Day ${i + 1}" loading="lazy" />
+            <div class="outfit-tile-cap">Day ${i + 1} <span>${dt.getDate()} ${TH_MON[dt.getMonth()]}</span></div>
+          </button>`;
+        }).join('')}
+      </div>
       ${cats.map((c) => {
         const items = state.packing.filter((x) => (x.cat || 'อื่นๆ') === c);
         const cDone = items.filter((x) => x.done).length;
@@ -482,6 +529,16 @@
           <span class="muted">${total ? Math.round((done / total) * 100) : 0}%</span>
         </div>
         <div class="progress" style="height:8px;margin-top:8px"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div>
+      </div>
+      <h2 class="section" style="margin-top:14px;font-size:1rem">🧥 รูปแต่งตัว Day 1–5 <span class="muted">แตะเพื่อขยายดูเต็มจอ</span></h2>
+      <div class="outfit-grid">
+        ${OUTFITS.map((src, i) => {
+          const dt = dayDate(i);
+          return `<button type="button" class="outfit-tile" data-act="open-outfit" data-id="${i}">
+            <img src="${src}" alt="ชุดแต่งตัว Day ${i + 1}" loading="lazy" />
+            <div class="outfit-tile-cap">Day ${i + 1} <span>${dt.getDate()} ${TH_MON[dt.getMonth()]}</span></div>
+          </button>`;
+        }).join('')}
       </div>
       <div class="check-list">
         ${state.shopping.length ? state.shopping.map((x) => `<div class="check-row ${x.done ? 'done' : ''}">
@@ -827,8 +884,14 @@
       case 'edit-tip': editTip(id); break;
       case 'add-tip': editTip(); break;
       case 'del-tip': if (confirm('ลบทิปส์นี้?')) { state.tips = state.tips.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
+      case 'open-outfit': openOutfit(Number(id)); break;
     }
   });
+  $('#lightbox')?.addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox' || e.target.closest('[data-close-lb]')) closeLightbox();
+  });
+  $('#lbPrev')?.addEventListener('click', () => openOutfit(lbIdx - 1));
+  $('#lbNext')?.addEventListener('click', () => openOutfit(lbIdx + 1));
   $('#tripTitle').addEventListener('click', () => { if (isEditing()) editTrip(); });
   const THEME_KEY = 'shanghai-theme';
   function applyTheme(theme) {
@@ -855,7 +918,14 @@
     e.currentTarget.textContent = on ? '✅ เสร็จสิ้น' : '✏️ โหมดแก้ไข';
     toast(on ? 'เปิดโหมดแก้ไข — กดที่ชื่อทริปเพื่อแก้วันที่ได้' : 'ปิดโหมดแก้ไข');
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeBigCard(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeModal(); closeBigCard(); closeLightbox(); }
+    const lb = $('#lightbox');
+    if (lb && !lb.hidden) {
+      if (e.key === 'ArrowLeft') openOutfit(lbIdx - 1);
+      if (e.key === 'ArrowRight') openOutfit(lbIdx + 1);
+    }
+  });
 
   $('#exportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
