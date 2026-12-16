@@ -1006,6 +1006,14 @@
    "cny": 215.27,
    "payer": "บอส",
    "split": "หาร 2"
+  },
+  {
+   "id": "emxqrvu7nbmp0",
+   "day": 0,
+   "label": "Taxi ไปตลาดคริสมาสต์",
+   "cny": 18,
+   "payer": "กิ๊ฟ",
+   "split": "หาร 2"
   }
  ],
  "tips": [
