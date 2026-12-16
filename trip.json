@@ -974,6 +974,14 @@
    "cny": 40,
    "payer": "บอส",
    "split": ""
+  },
+  {
+   "id": "emxqrs06llf4z",
+   "day": 0,
+   "label": "Maglev",
+   "cny": 40,
+   "payer": "กิ๊ฟ",
+   "split": ""
   }
  ],
  "tips": [
