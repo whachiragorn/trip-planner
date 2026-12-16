@@ -990,6 +990,14 @@
    "cny": 5,
    "payer": "บอส",
    "split": ""
+  },
+  {
+   "id": "emxqrt3q1q02u",
+   "day": 0,
+   "label": "Metro",
+   "cny": 5,
+   "payer": "กิ๊ฟ",
+   "split": ""
   }
  ],
  "tips": [
