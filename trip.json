@@ -966,7 +966,16 @@
    "amount": 1000
   }
  ],
- "expenses": [],
+ "expenses": [
+  {
+   "id": "emxqrqsidsfhk",
+   "day": 0,
+   "label": "Maglev",
+   "cny": 40,
+   "payer": "บอส",
+   "split": ""
+  }
+ ],
  "tips": [
   {
    "id": "t1",
