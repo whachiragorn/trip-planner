@@ -982,6 +982,14 @@
    "cny": 40,
    "payer": "กิ๊ฟ",
    "split": ""
+  },
+  {
+   "id": "emxqrsjpkri1h",
+   "day": 0,
+   "label": "Metro",
+   "cny": 5,
+   "payer": "บอส",
+   "split": ""
   }
  ],
  "tips": [
