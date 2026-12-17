@@ -1014,6 +1014,14 @@
    "cny": 18,
    "payer": "กิ๊ฟ",
    "split": "หาร 2"
+  },
+  {
+   "id": "emxqvulnjai0m",
+   "day": 1,
+   "label": "เครปไข่",
+   "cny": 23,
+   "payer": "บอส",
+   "split": "หาร 2"
   }
  ],
  "tips": [
