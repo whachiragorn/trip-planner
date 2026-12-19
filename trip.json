@@ -412,7 +412,7 @@
      "amap": "",
      "tiktok": "",
      "extraLinks": [],
-     "done": false
+     "done": true
     },
     {
      "id": "i16",
@@ -422,7 +422,7 @@
      "amap": "",
      "tiktok": "https://vt.tiktok.com/ZSmMcFamT/",
      "extraLinks": [],
-     "done": false,
+     "done": true,
      "cn": "上海迪士尼乐园 奇想花园"
     },
     {
@@ -433,7 +433,7 @@
      "amap": "https://surl.amap.com/iIfc89km2qq",
      "tiktok": "",
      "extraLinks": [],
-     "done": false,
+     "done": true,
      "cn": "迪士尼地铁站3号口"
     }
    ]
