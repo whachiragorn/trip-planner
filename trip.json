@@ -440,11 +440,11 @@
   },
   {
    "id": "d4",
-   "title": "วัดหลงหัว · Wukang · Xintiandi · The Bund",
+   "title": "วัดหลงหัว · ร้านเชฟเฟย · Anfu Road · Xintiandi · The Bund",
    "items": [
     {
      "id": "i31",
-     "time": "08:00",
+     "time": "11:00",
      "title": "วัดหลงหัว",
      "note": "📍Longhua temple\n⏰ 07:00-16:30\n*** เด่นเรื่อง งาน เงินโชคลาภ\n🍜 เมนูเด็ด บะหมี่เจ ราคาชามละ15¥ เครื่องเคียง(หน่อไม้+เป็ดเจ)จานละ 10¥\n*** ร้านอาหารอยู่ด้านหลังวัดที่คนต่อแถวเยอะๆ\n📸 สวนบอนไซในวัดสวยต้องไปดู น่าจะอยู่ท้ายวัดมั้ง\n🙏🏻วิธีมูดูในลิ้ง ตต ที่แปะข้างหลัง\n🚗 รร. → วัดหลงหัว — แนะนำ: Didi ประมาณ 25-30 นาที ปักหมุด 龙华寺 | สำรอง: รถไฟฟ้าต่อสาย ประมาณ 40-50 นาที (เช็กเส้นทางใน Amap)",
      "amap": "https://surl.amap.com/3y5nbDJHj9QT",
@@ -454,32 +454,21 @@
      "cn": "龙华寺"
     },
     {
-     "id": "i32",
-     "time": "09:30",
-     "title": "Wukang Mansion",
-     "note": "📍Wukang Building\n*** จุดถ่ายรูปยอดฮิตของชาว ตต\n🚶‍♂️เดินเล่นยาวๆที่ Wukang road\n***วิวดีมู้ดดีถ่ายรูปสวย เดินไปจนถึง Anfu road\n🚗 วัดหลงหัว → Wukang — แนะนำ: Didi ประมาณ 15-20 นาที ปักหมุด 武康大楼 | สำรอง: รถไฟฟ้า/แท็กซี่ (เช็กใน Amap เพราะต้องเปลี่ยนสาย)",
-     "amap": "https://surl.amap.com/3vVUcoDLDbzn",
-     "tiktok": "https://vt.tiktok.com/ZSmvDYung/",
+     "id": "i40",
+     "time": "12:30",
+     "title": "รับประทานอาหารกลางวัน ร้านเชฟเฟย",
+     "note": "📍Xintiandi Plaza ร้านอยู่ชั้น4\n***เมนูที่สั่งทุกโต๊ะจะมี หมูผัดพริกหยวก กับเนื้อผัดน้ำมันพริก\n*** ชามะนาวแก้วใหญ่ชิบหายแนะนำให้สั่ง1แก้วกิน2คน\n***ข้าวคนละ 5¥ เติมได้ไม่อั้นจ้า\n🚗 วัดหลงหัว → Xintiandi Plaza — แนะนำ: Didi ประมาณ 20-25 นาที (ปักหมุด 新天地广场)\n📋 วิธีกดคิวผ่าน WeChat:\n1) เปิด WeChat → ค้นหา Mini Program ชื่อ 大众点评 (Dianping)\n2) ค้นหา 费大厨辣椒炒肉(新天地广场店)\n3) กดปุ่ม 排号 / 线上取号 → เลือก 2 人 (แนะนำกดคิวล่วงหน้าตั้งแต่อยู่วัดหลงหัว วันเสาร์คิวยาวมาก!)\n4) ถ้ากดออนไลน์ไม่ได้/ขอเบอร์จีน ให้ไปรับบัตรคิวหน้าร้านชั้น 4 (บอก 两个人) แล้วสแกน QR ดูคิวใน WeChat — ระหว่างรอลงไปเดินเล่นย่าน Xintiandi ก่อนได้",
+     "amap": "https://surl.amap.com/1QKjnz8j3ja",
+     "tiktok": "https://vt.tiktok.com/ZSmvXunt7/",
      "extraLinks": [],
      "done": false,
-     "cn": "武康大楼"
-    },
-    {
-     "id": "i33",
-     "time": "10:00",
-     "title": "The Matchatokyo",
-     "note": "🚶‍♂️อยู่บนถนน Wukang ***คนบอกมัทฉะอร่อยม้าก 🍦เจตอยากอีสไอติม\n🚗 เดินจาก Wukang Mansion ไปตามถนน Wukang ไม่กี่นาที | สำรอง: ถ้าเหนื่อยเรียก Didi ระยะสั้น",
-     "amap": "https://surl.amap.com/5FpPrlURqc3C",
-     "tiktok": "https://vt.tiktok.com/ZSmvbFLxB/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "The Matcha Tokyo(武康路店)"
+     "cn": "费大厨辣椒炒肉(新天地广场店)"
     },
     {
      "id": "i34",
-     "time": "10:30",
+     "time": "14:00",
      "title": "เดินเล่น Anfu road",
-     "note": "🚶‍♂️เดินจาก Wukang Mansion ได้เนื่องจากถนนอยู่ข้างๆกัน\n*** แต่แอบไกลอยู่นะประมาณ 1โล ถ้าไม่ไหวปั่นจักรยานเถอะแม่\n🚗 Wukang → Anfu Road — แนะนำ: เดินประมาณ 1 กม. | สำรอง: ปั่นจักรยานเช่า หรือ Didi ระยะสั้น\n⏰ อย่าลืมกดคิวร้านเชฟเฟย (费大厨 สาขา Xintiandi Plaza) ล่วงหน้าในแอปตอน ~11:15 ระหว่างเดินเล่นถนน Anfu เพราะวันเสาร์คิวยาวมาก!",
+     "note": "🚗 ร้านเชฟเฟย (Xintiandi Plaza) → Anfu Road — แนะนำ: Didi ประมาณ 10-15 นาที (ปักหมุด 安福路)\nเดินช้อปเรียงร้านบนถนน Anfu: 13DE Marzo → Wiggle Wiggle → Marsmart pet → Qingzhi → Tagi",
      "amap": "",
      "tiktok": "",
      "extraLinks": [],
@@ -488,7 +477,7 @@
     },
     {
      "id": "i35",
-     "time": "10:45",
+     "time": "14:15",
      "title": "13DE Marzo ค่าเฟ่หมี",
      "note": "*** สั่งล่วงหน้าที่ Alipay แล้วค่อยไปรับหน้าร้าน สแกน qr ใน alipay\n🚗 เดินบน Anfu Road (อยู่ติดกับ Wiggle Wiggle)",
      "amap": "https://surl.amap.com/Ajd06DH199QX",
@@ -499,7 +488,7 @@
     },
     {
      "id": "i36",
-     "time": "11:15",
+     "time": "14:35",
      "title": "Wiggle Wiggle",
      "note": "📍อยู่ข้างๆร้าน 13DE เลยจ้า\n*** ร้านมี4ชั้น มุมถ่ายรูปเยอะ ของน่ารัก\n🚗 เดินบน Anfu Road (อยู่ข้างร้าน 13DE)",
      "amap": "https://surl.amap.com/1OCSfO8F1keAC",
@@ -510,7 +499,7 @@
     },
     {
      "id": "i37",
-     "time": "11:45",
+     "time": "15:00",
      "title": "Marsmart pet",
      "note": "📍ร้านอยู่ข้างๆ wiggle ***ของฝากหม๋าหม๋า\n🚗 เดินบน Anfu Road (อยู่ข้างร้าน Wiggle Wiggle)",
      "amap": "https://surl.amap.com/3xxsXs1gAw",
@@ -521,7 +510,7 @@
     },
     {
      "id": "i38",
-     "time": "11:55",
+     "time": "15:15",
      "title": "Qingzhi ร้านแฮนครีม",
      "note": "แฮนครีม ของฝากยอดฮิต\n*** สามารถขอถุงเล็กๆเพิ่มได้ จะได้ใส่ของให้เป็นของฝากแต่ละคน มีหลายคอลเลคชั่นให้เลือก ทั้งตามวันเกิด ราศี อะไรประมาณนี้\n🚗 เดินบน Anfu Road",
      "amap": "https://surl.amap.com/3yXTZVnzH6ny",
@@ -532,7 +521,7 @@
     },
     {
      "id": "i39",
-     "time": "12:10",
+     "time": "15:30",
      "title": "Tagi",
      "note": "ร้านขายของกระจุ๊กกระจิก ของน่ารัก แต่ราคาก็แรงอยู่ มีพวกเคสโทรศัพท์ กระเป๋า และอื่นๆ\n🚗 เดินบน Anfu Road",
      "amap": "https://surl.amap.com/4krFnmYFI0X0",
@@ -542,19 +531,8 @@
      "cn": "Tagi.(安福路店)"
     },
     {
-     "id": "i40",
-     "time": "12:45",
-     "title": "รับประทานอาหารกลางวัน ร้านเชฟเฟย",
-     "note": "📍Xintiandi Plaza ร้านอยู่ชั้น4\n***เมนูที่สั่งทุกโต๊ะจะมี หมูผัดพริกหยวก กับเนื้อผัดน้ำมันพริก\n*** ชามะนาวแก้วใหญ่ชิบหายแนะนำให้สั่ง1แก้วกิน2คน\n***ข้าวคนละ 5¥  เติมได้ไม่อั้นจ้า\n🚗 Anfu Road → Xintiandi Plaza — แนะนำ: Didi ประมาณ 10-15 นาที (ปักหมุด 新天地广场) | สำรอง: เดินไปสถานี Changshu Rd นั่ง Line 1 ไป Huangpi South Rd (2 สถานี) แล้วเดินต่อ\n📋 วิธีกดคิวผ่าน WeChat:\n1) เปิด WeChat → ค้นหา Mini Program ชื่อ 大众点评 (Dianping)\n2) ค้นหา 费大厨辣椒炒肉(新天地广场店)\n3) กดปุ่ม 排号 / 线上取号 → เลือก 2 人 (ปกติเปิดกดคิวรอบเที่ยง ~10:30-11:00)\n4) ถ้ากดออนไลน์ไม่ได้/ขอเบอร์จีน ให้ไปรับบัตรคิวหน้าร้านชั้น 4 (บอก 两个人) แล้วสแกน QR ดูคิวใน WeChat — ระหว่างรอลงไปเดินเล่นย่าน Xintiandi ก่อนได้",
-     "amap": "https://surl.amap.com/1QKjnz8j3ja",
-     "tiktok": "https://vt.tiktok.com/ZSmvXunt7/",
-     "extraLinks": [],
-     "done": false,
-     "cn": "费大厨辣椒炒肉(新天地广场店)"
-    },
-    {
      "id": "i41",
-     "time": "14:00",
+     "time": "15:50",
      "title": "เดินเล่นย่าน Xiantiandi",
      "note": "เป็นถนนยาวๆมีร้านค้ามากมาย\n***ร้านขนมที่เคยกินในวันก่อนๆแล้วมีที่นี่\n- Newyork Bagelous Museam\n- Butterful & Creamorous\n🚗 เดินจาก Xintiandi Plaza ไปย่าน Xintiandi (อยู่ติดกัน)\n🧋 มีชานมอาม่า (Ah Ma Handmade): 阿嬷手作·珍藏(上海新天地店) · กดสั่งล่วงหน้าผ่าน WeChat Mini Program (阿嬷手作) 30-60 นาที",
      "amap": "",
@@ -565,7 +543,7 @@
     },
     {
      "id": "i42",
-     "time": "15:00",
+     "time": "16:20",
      "title": "Gentle Monster",
      "note": "เข้าไปถ่ายรูป เช็คอินเกร๋ๆ\n🚗 Xintiandi → Gentle Monster — แนะนำ: เดินตามถนน Huaihai ประมาณ 15-20 นาที | สำรอง: Didi ระยะสั้น ประมาณ 5-10 นาที",
      "amap": "https://surl.amap.com/UpvWRsReHH",
@@ -576,7 +554,7 @@
     },
     {
      "id": "i43",
-     "time": "15:30",
+     "time": "16:45",
      "title": "Bao's pastry",
      "note": "📍เดินจาก Gentle monster 180m (3min) 🍡ขนมปังไก่หยองร้านดัง ***ราคา 38¥ /500g ***กล่อง8ลูก ราคา33-34¥\n🚗 เดินจาก Gentle Monster ประมาณ 180 ม. (3 นาที)",
      "amap": "https://surl.amap.com/3GSEykKl1dgna",
@@ -587,7 +565,7 @@
     },
     {
      "id": "imx091anix458",
-     "time": "16:15",
+     "time": "17:00",
      "title": "กลับ รร. พักผ่อนก่อนมื้อเย็น 😴",
      "cn": "唯庭R酒店(南京路步行街人民广场站店)",
      "note": "พักเท้า อาบน้ำ ชาร์จแบตก่อนออกตอนเย็น (โรงแรมอยู่ People's Square ไม่ไกลจาก Xintiandi/Huaihai) ถ้าไม่เหนื่อยข้ามได้\n🚗 จาก Huaihai กลับ รร. — แนะนำ: รถไฟฟ้า Line 1 จาก Huangpi South Rd ไป People's Square (1 สถานี) | สำรอง: Didi (ประมาณ 10 นาที ปักหมุดรับที่ถนนที่รถเข้าได้)",
@@ -598,7 +576,7 @@
     },
     {
      "id": "i44",
-     "time": "17:30",
+     "time": "17:45",
      "title": "กินข้าวเย็น Dong Sheng บุฟเฟต์ปิ้งย่าง (ห้างโมเสก)",
      "note": "ห้างโมเสก (Yuehui Mosaic) อยู่ 353 Nan Jing Dong Lu ย่านถนนคนเดินนานกิงตะวันออก เดินไปตลาดคริสต์มาสและ Bund ต่อได้สะดวกกว่าร้านเดิมที่ Huaihai\nเป็นร้านปิ้งย่างบุฟเฟต์ให้เลือกของเอง รีวิวสาขาอื่นบอกว่าคนเยอะ คิวนานได้ถึงราว 2 ชม. เลยตั้งเวลาไว้ 17:30 ให้ไปก่อนช่วงแน่น ควรกดคิวล่วงหน้าถ้าทำได้\nยืนยันแล้วว่ามีสาขาที่ห้าง Mosaic ส่วนชื่อภาษาจีนที่ใส่ไว้ (东胜烤肉自助) เดาจากสาขาอื่น ถ้าใน Amap ไม่ตรงให้แก้\nกินพออิ่ม ไม่ต้องหนักเกินไป เพราะต้องเดินต่อ\n🚗 รร. → ห้างโมเสก — แนะนำ: เดินตามถนนคนเดินนานกิง ประมาณ 15-20 นาที | สำรอง: รถไฟฟ้า People's Square ไป East Nanjing Rd (1 สถานี) แล้วเดินไม่กี่นาที",
      "amap": "https://surl.amap.com/4sv9XDc1ofZv",
@@ -902,6 +880,28 @@
    "extraLinks": [],
    "done": false,
    "cn": "Butterful&Creamorous黄油与面包(南京西路店)"
+  },
+  {
+   "id": "i32",
+   "time": "09:30",
+   "title": "Wukang Mansion",
+   "note": "📍Wukang Building\n*** จุดถ่ายรูปยอดฮิตของชาว ตต\n🚶‍♂️เดินเล่นยาวๆที่ Wukang road\n***วิวดีมู้ดดีถ่ายรูปสวย เดินไปจนถึง Anfu road\n🚗 วัดหลงหัว → Wukang — แนะนำ: Didi ประมาณ 15-20 นาที ปักหมุด 武康大楼 | สำรอง: รถไฟฟ้า/แท็กซี่ (เช็กใน Amap เพราะต้องเปลี่ยนสาย)",
+   "amap": "https://surl.amap.com/3vVUcoDLDbzn",
+   "tiktok": "https://vt.tiktok.com/ZSmvDYung/",
+   "extraLinks": [],
+   "done": false,
+   "cn": "武康大楼"
+  },
+  {
+   "id": "i33",
+   "time": "10:00",
+   "title": "The Matchatokyo",
+   "note": "🚶‍♂️อยู่บนถนน Wukang ***คนบอกมัทฉะอร่อยม้าก 🍦เจตอยากอีสไอติม\n🚗 เดินจาก Wukang Mansion ไปตามถนน Wukang ไม่กี่นาที | สำรอง: ถ้าเหนื่อยเรียก Didi ระยะสั้น",
+   "amap": "https://surl.amap.com/5FpPrlURqc3C",
+   "tiktok": "https://vt.tiktok.com/ZSmvbFLxB/",
+   "extraLinks": [],
+   "done": false,
+   "cn": "The Matcha Tokyo(武康路店)"
   }
  ],
  "budget": [
