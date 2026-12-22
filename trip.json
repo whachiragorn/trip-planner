@@ -1265,6 +1265,18 @@
    "split": "หาร 2 เท่ากัน"
   },
   {
+   "id": "emxywgc0b9yvo",
+   "day": 2,
+   "label": "พวงกุญแจน้องแบม",
+   "cat": "🛍️ ช้อปปิ้ง",
+   "currency": "CNY",
+   "amount": 180,
+   "cny": 180,
+   "payer": "กิ๊ฟ",
+   "splitType": "for_other",
+   "split": "ออกแทนอีกคน 100%"
+  },
+  {
    "id": "eboss_d4_01",
    "day": 3,
    "label": "Bao's Pastry (鲍师傅 ขนมปังหมูหยอง)",
