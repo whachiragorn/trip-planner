@@ -1591,8 +1591,8 @@
    "amount": 4,
    "cny": 4,
    "payer": "กิ๊ฟ",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
+   "splitType": "personal",
+   "split": "ส่วนตัว (ไม่หาร)"
   },
   {
    "id": "emxygm70z0iky",
@@ -1603,8 +1603,8 @@
    "amount": 4,
    "cny": 4,
    "payer": "กิ๊ฟ",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
+   "splitType": "personal",
+   "split": "ส่วนตัว (ไม่หาร)"
   }
  ],
  "tips": [
