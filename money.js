@@ -10,12 +10,13 @@ window.TripMoney = (() => {
     '📦 อื่นๆ',
   ];
   const SPLIT_META = {
-    equal:     { label: '⚖️ หาร 2',    short: 'หาร 2 เท่ากัน',       cls: 'sp-equal' },
-    personal:  { label: '👤 ส่วนตัว',   short: 'ส่วนตัว (ไม่หาร)',     cls: 'sp-personal' },
-    for_other: { label: '🎁 ออกแทน',   short: 'ออกแทนอีกคน 100%',    cls: 'sp-other' },
-    custom:    { label: '✏️ กำหนดเอง', short: 'กำหนดยอดเอง',         cls: 'sp-custom' },
+    equal:     { label: '⚖️ หาร 2',        short: 'หาร 2 เท่ากัน',               cls: 'sp-equal' },
+    personal:  { label: '👤 ส่วนตัว',       short: 'ส่วนตัว (ไม่หาร)',             cls: 'sp-personal' },
+    for_other: { label: '🎁 ออกแทน',       short: 'ออกแทนอีกคน 100%',            cls: 'sp-other' },
+    settled:   { label: '✅ เคลียร์แล้ว',   short: 'ยอดที่เคลียร์แล้ว (ไม่คิดโอน)', cls: 'sp-settled' },
+    custom:    { label: '✏️ กำหนดเอง',     short: 'กำหนดยอดเอง',                 cls: 'sp-custom' },
   };
-  const CYCLE_ORDER = ['equal', 'personal', 'for_other'];
+  const CYCLE_ORDER = ['equal', 'personal', 'for_other', 'settled'];
 
   const filter = { day: 'all', payer: 'all', split: 'all' };
 
@@ -55,6 +56,7 @@ window.TripMoney = (() => {
 
   function getSplitType(e) {
     if (e.splitType && SPLIT_META[e.splitType]) return e.splitType;
+    if (/เคลียร์/.test(e.split || '')) return 'settled';
     if (/หาร/.test(e.split || '')) return 'equal';
     if (/ออกแทน|ให้/.test(e.split || '')) return 'for_other';
     return 'personal';
@@ -68,7 +70,7 @@ window.TripMoney = (() => {
     const type = getSplitType(e);
 
     if (type === 'equal') return { บอส: thb / 2, กิ๊ฟ: thb / 2 };
-    if (type === 'personal') return payer === 'บอส' ? { บอส: thb, กิ๊ฟ: 0 } : { บอส: 0, กิ๊ฟ: thb };
+    if (type === 'personal' || type === 'settled') return payer === 'บอส' ? { บอส: thb, กิ๊ฟ: 0 } : { บอส: 0, กิ๊ฟ: thb };
     if (type === 'for_other') return payer === 'บอส' ? { บอส: 0, กิ๊ฟ: thb } : { บอส: thb, กิ๊ฟ: 0 };
     if (type === 'custom') {
       const rawBoss = Math.max(0, Math.min(amt, Number(e.bossShare ?? amt / 2) || 0));
@@ -281,7 +283,7 @@ window.TripMoney = (() => {
             ${Object.entries(SPLIT_META).map(([k, m]) => `<button type="button" class="chip ${filter.split === k ? 'active' : ''}" data-act="mf-split" data-id="${k}">${m.label}</button>`).join('')}
           </div>
         </div>
-        <p class="muted" style="font-size:.78rem;margin:0 0 10px">💡 แตะที่ป้ายวิธีหาร (<b>⚖️ หาร 2</b> / <b>👤 ส่วนตัว</b> / <b>🎁 ออกแทน</b>) เพื่อสลับอย่างรวดเร็ว หรือกด ✏️ เพื่อกำหนดยอดเอง</p>
+        <p class="muted" style="font-size:.78rem;margin:0 0 10px">💡 แตะที่ป้ายวิธีหาร (<b>⚖️ หาร 2</b> / <b>👤 ส่วนตัว</b> / <b>🎁 ออกแทน</b> / <b>✅ เคลียร์แล้ว</b>) เพื่อสลับอย่างรวดเร็ว หรือกด ✏️ เพื่อกำหนดยอดเอง</p>
 
         ${filtered.length ? `<div class="tbl-wrap"><table class="tbl money-tbl">
           <thead><tr><th>วัน</th><th>รายการ</th><th>วิธีหาร</th><th>จ่ายโดย</th><th class="num">ยอด</th><th class="num">บาท</th><th class="act"></th></tr></thead>

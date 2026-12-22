@@ -527,9 +527,11 @@ body.editing .hero h1 { outline: 2px dashed rgba(255,255,255,.5); outline-offset
 .split-btn.sp-equal { background: rgba(43, 125, 233, .14); color: #1a66cc; border-color: rgba(43,125,233,.25); }
 .split-btn.sp-personal { background: rgba(128, 128, 128, .14); color: var(--muted); border-color: rgba(128,128,128,.22); }
 .split-btn.sp-other { background: rgba(217, 130, 43, .16); color: #b5620a; border-color: rgba(217,130,43,.3); }
+.split-btn.sp-settled { background: rgba(46, 125, 50, .14); color: #2e7d32; border-color: rgba(46,125,50,.28); }
 .split-btn.sp-custom { background: rgba(156, 86, 217, .16); color: #7e3bb8; border-color: rgba(156,86,217,.3); }
 [data-theme="dark"] .split-btn.sp-equal { color: #7bb3ff; }
 [data-theme="dark"] .split-btn.sp-other { color: #f6b26b; }
+[data-theme="dark"] .split-btn.sp-settled { color: #81c784; }
 [data-theme="dark"] .split-btn.sp-custom { color: #cfa2f7; }
 
 .payer-pill { font-size: .75rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
