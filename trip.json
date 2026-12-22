@@ -1029,7 +1029,11 @@
    "label": "老弄堂面馆 (บะหมี่ Lao Longtang)",
    "cny": 57.5,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🍜 อาหาร",
+   "currency": "CNY",
+   "amount": 57.5,
+   "splitType": "equal"
   },
   {
    "id": "eboss_d2_02",
