@@ -1113,7 +1113,11 @@
    "label": "Didi (หักคืนเงิน ¥1.99 จาก ¥34.69)",
    "cny": 32.7,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 32.7,
+   "splitType": "equal"
   },
   {
    "id": "eboss_d4_04",
