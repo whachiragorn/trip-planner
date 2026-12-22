@@ -1040,6 +1040,18 @@
    "split": "หาร 2 เท่ากัน"
   },
   {
+   "id": "emxygm70z4kwf",
+   "day": 0,
+   "label": "Didi (滴滴打车-陈师傅)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 17.9,
+   "cny": 17.9,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
    "id": "emxqvulnjai0m",
    "day": 1,
    "label": "เครปไข่",
@@ -1084,6 +1096,54 @@
    "splitType": "equal"
   },
   {
+   "id": "emxygm70zyscq",
+   "day": 1,
+   "label": "Didi (刘师傅-12月17日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 20.14,
+   "cny": 20.14,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70z3boh",
+   "day": 1,
+   "label": "Didi (陈师傅-12月17日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 14.5,
+   "cny": 14.5,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zuutt",
+   "day": 1,
+   "label": "Didi (唐师傅-12月17日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 14.5,
+   "cny": 14.5,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zp9s6",
+   "day": 1,
+   "label": "Didi (封师傅-12月17日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 14.5,
+   "cny": 14.5,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
    "id": "eboss_d3_01",
    "day": 2,
    "label": "7-Eleven (统一超商)",
@@ -1094,6 +1154,54 @@
    "currency": "CNY",
    "amount": 95.2,
    "splitType": "equal"
+  },
+  {
+   "id": "emxygm70z1rk1",
+   "day": 2,
+   "label": "Didi (武师傅-12月17日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 16.25,
+   "cny": 16.25,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zls73",
+   "day": 2,
+   "label": "迪士尼",
+   "cat": "🎟️ กิจกรรม/ตั๋ว",
+   "currency": "CNY",
+   "amount": 224.54,
+   "cny": 224.54,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zfds3",
+   "day": 2,
+   "label": "Didi (陈师傅-12月18日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 115.45,
+   "cny": 115.45,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zlykz",
+   "day": 2,
+   "label": "Didi (李师傅-12月18日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 136.72,
+   "cny": 136.72,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
   },
   {
    "id": "eboss_d4_01",
@@ -1146,6 +1254,66 @@
    "cny": 3,
    "payer": "บอส",
    "split": ""
+  },
+  {
+   "id": "emxygm70zhjbu",
+   "day": 3,
+   "label": "很久以前羊肉串",
+   "cat": "🏪 สะดวกซื้อ",
+   "currency": "CNY",
+   "amount": 110.9,
+   "cny": 110.9,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zwgg8",
+   "day": 3,
+   "label": "Didi (王师傅-12月19日行程)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 14.5,
+   "cny": 14.5,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zbnmm",
+   "day": 3,
+   "label": "淮海路",
+   "cat": "🛍️ ช้อปปิ้ง",
+   "currency": "CNY",
+   "amount": 145,
+   "cny": 145,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zbdnd",
+   "day": 3,
+   "label": "国金中心13DEMARZO",
+   "cat": "🛍️ ช้อปปิ้ง",
+   "currency": "CNY",
+   "amount": 33,
+   "cny": 33,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70z0fp3",
+   "day": 3,
+   "label": "Metro (陆家嘴 → 南京东路)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 3,
+   "cny": 3,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
   },
   {
    "id": "eboss_d5_01",
@@ -1216,6 +1384,90 @@
    "amount": 547,
    "cny": 109.4,
    "payer": "บอส",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70z5edx",
+   "day": 4,
+   "label": "Metro (南京东路 → 人民广场)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 3,
+   "cny": 3,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zst6k",
+   "day": 4,
+   "label": "Metro (人民广场 → 南京东路)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 3,
+   "cny": 3,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zi0pt",
+   "day": 4,
+   "label": "上海品识管理咨询有限公司",
+   "cat": "📦 อื่นๆ",
+   "currency": "CNY",
+   "amount": 711.22,
+   "cny": 711.22,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zr87a",
+   "day": 4,
+   "label": "好利来(长宁龙之梦店)",
+   "cat": "🍜 อาหาร",
+   "currency": "CNY",
+   "amount": 267.3,
+   "cny": 267.3,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zcdcs",
+   "day": 4,
+   "label": "果栗园-上海",
+   "cat": "🍜 อาหาร",
+   "currency": "CNY",
+   "amount": 165.93,
+   "cny": 165.93,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70zyukk",
+   "day": 4,
+   "label": "Metro (南京东路 → 中山公园)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 4,
+   "cny": 4,
+   "payer": "กิ๊ฟ",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxygm70z0iky",
+   "day": 4,
+   "label": "Metro (中山公园 → 人民广场)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 4,
+   "cny": 4,
+   "payer": "กิ๊ฟ",
    "splitType": "equal",
    "split": "หาร 2 เท่ากัน"
   }
