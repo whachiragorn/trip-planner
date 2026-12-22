@@ -1543,8 +1543,8 @@
    "amount": 3,
    "cny": 3,
    "payer": "กิ๊ฟ",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
+   "splitType": "personal",
+   "split": "ส่วนตัว (ไม่หาร)"
   },
   {
    "id": "emxygm70zi0pt",
