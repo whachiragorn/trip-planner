@@ -1041,7 +1041,11 @@
    "label": "Shanghai Natural History Museum (ค่าเข้า)",
    "cny": 60,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🎟️ กิจกรรม/ตั๋ว",
+   "currency": "CNY",
+   "amount": 60,
+   "splitType": "equal"
   },
   {
    "id": "eboss_d2_03",
