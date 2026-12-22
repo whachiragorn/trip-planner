@@ -1065,7 +1065,11 @@
    "label": "Didi (ทริป 17 ธ.ค. · ตัดยอด 19 ธ.ค.)",
    "cny": 19.43,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 19.43,
+   "splitType": "equal"
   },
   {
    "id": "eboss_d3_01",
