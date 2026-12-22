@@ -1169,7 +1169,11 @@
    "label": "Didi ไปสนามบิน",
    "cny": 153.96,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 153.96,
+   "splitType": "equal"
   }
  ],
  "tips": [
