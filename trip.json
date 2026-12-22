@@ -1572,7 +1572,7 @@
    "shop": "New World City / ถนนหนานจิง (Day 1)",
    "forWho": "ของฝาก",
    "note": "",
-   "done": false
+   "done": true
   },
   {
    "id": "sh3",
@@ -1580,7 +1580,7 @@
    "shop": "ถนนหนานจิง (Day 1)",
    "forWho": "ตัวเอง/ของฝาก",
    "note": "ร้านปิด 22:00",
-   "done": false
+   "done": true
   },
   {
    "id": "sh4",
@@ -1588,7 +1588,7 @@
    "shop": "Disneyland (Day 3) / Disney Store (Day 4)",
    "forWho": "ตัวเอง",
    "note": "ซื้อเครื่องหัวที่ Avenue M Arcade ตอนเช้า 08:30",
-   "done": false
+   "done": true
   },
   {
    "id": "sh5",
@@ -1596,7 +1596,7 @@
    "shop": "ถนน Anfu (Day 4)",
    "forWho": "ของฝาก",
    "note": "ขอถุงเล็กแยกใส่ของฝากเพิ่มได้",
-   "done": false
+   "done": true
   },
   {
    "id": "sh6",
@@ -1612,7 +1612,7 @@
    "shop": "Huaihai (Day 4)",
    "forWho": "กินเอง/ของฝาก",
    "note": "กล่อง 8 ลูก ~33-34¥",
-   "done": false
+   "done": true
   },
   {
    "id": "sh8",
