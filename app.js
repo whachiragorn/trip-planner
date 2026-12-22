@@ -278,40 +278,15 @@
   }
 
   /* ---------------- Money ---------------- */
+  function moneyCtx() {
+    return { state, esc, fmt, $, uid, dayDate, dayOptions, TH_MON, view, dayIdx, save, closeModal, copyText, toast };
+  }
   function renderMoney() {
-    const rate = Number(state.trip.rate) || 0;
-    const bTotal = state.budget.reduce((a, b) => a + Number(b.amount || 0), 0);
-    const eTotal = state.expenses.reduce((a, b) => a + Number(b.cny || 0), 0);
-    const byPayer = {};
-    state.expenses.forEach((e) => { const p = e.payer || '—'; byPayer[p] = (byPayer[p] || 0) + Number(e.cny || 0); });
-    $('#view-money').innerHTML = `
-      <div class="stat-row">
-        <div class="card stat"><div class="label">ค่าใช้จ่ายจองล่วงหน้า (ต่อคน)</div><div class="value">฿${fmt(bTotal)}</div></div>
-        <div class="card stat"><div class="label">ใช้จ่ายระหว่างทริป</div><div class="value">¥${fmt(eTotal)} <small>≈ ฿${fmt(eTotal * rate, 0)}</small></div></div>
-        <div class="card stat"><div class="label">อัตราแลกเปลี่ยน <button class="icon-btn edit-only" data-act="edit-rate" style="font-size:.85rem">✏️</button></div><div class="value">฿${fmt(rate)} <small>/ ¥1</small></div></div>
-      </div>
-
-      <h2 class="section">🧾 ค่าใช้จ่ายจองล่วงหน้า (บาท/คน)</h2>
-      <div class="card"><table class="tbl">
-        <thead><tr><th>รายการ</th><th class="num">บาท</th><th class="act edit-only"></th></tr></thead>
-        <tbody>${state.budget.map((b) => `<tr><td>${esc(b.label)}</td><td class="num">${fmt(b.amount)}</td>
-          <td class="act edit-only"><button class="icon-btn" data-act="edit-budget" data-id="${b.id}">✏️</button><button class="icon-btn" data-act="del-budget" data-id="${b.id}">🗑</button></td></tr>`).join('')}</tbody>
-        <tfoot><tr><td>รวม</td><td class="num">฿${fmt(bTotal)}</td><td class="edit-only"></td></tr></tfoot>
-      </table>
-      <button class="btn add edit-only" style="margin-top:10px" data-act="add-budget">＋ เพิ่มรายการ</button></div>
-
-      <h2 class="section">💴 บันทึกค่าใช้จ่ายระหว่างทริป <button class="btn small primary" data-act="add-exp">＋ เพิ่ม</button></h2>
-      <div class="card">
-        ${state.expenses.length ? `<table class="tbl">
-          <thead><tr><th>วัน</th><th>รายการ</th><th>จ่ายโดย</th><th class="num">¥</th><th class="num">฿</th><th class="act"></th></tr></thead>
-          <tbody>${state.expenses.map((e) => `<tr><td>D${Number(e.day) + 1}</td><td>${esc(e.label)}${e.split ? `<div class="muted">${esc(e.split)}</div>` : ''}</td><td>${esc(e.payer || '')}</td>
-            <td class="num">${fmt(e.cny)}</td><td class="num">${fmt(e.cny * rate, 0)}</td>
-            <td class="act"><button class="icon-btn" data-act="edit-exp" data-id="${e.id}">✏️</button><button class="icon-btn" data-act="del-exp" data-id="${e.id}">🗑</button></td></tr>`).join('')}</tbody>
-          <tfoot><tr><td colspan="3">รวม</td><td class="num">¥${fmt(eTotal)}</td><td class="num">฿${fmt(eTotal * rate, 0)}</td><td></td></tr></tfoot>
-        </table>
-        <div class="muted" style="margin-top:10px">${Object.entries(byPayer).map(([p, v]) => `${esc(p)} จ่ายไป ¥${fmt(v)}`).join(' · ')}</div>`
-        : '<div class="empty">ยังไม่มีรายการ — กด “＋ เพิ่ม” เพื่อจดค่าใช้จ่ายระหว่างเที่ยว (ไม่ต้องเข้าโหมดแก้ไข)</div>'}
-      </div>`;
+    if (window.TripMoney) {
+      window.TripMoney.render(moneyCtx());
+      return;
+    }
+    $('#view-money').innerHTML = '<div class="card empty">กำลังโหลดเครื่องคำนวณค่าใช้จ่าย…</div>';
   }
   function renderTips() {
     const done = state.tips.filter((t) => t.done).length;
@@ -847,8 +822,17 @@
       case 'edit-budget': editBudget(id); break;
       case 'add-budget': editBudget(); break;
       case 'del-budget': if (confirm('ลบรายการนี้?')) { state.budget = state.budget.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
-      case 'add-exp': editExpense(); break;
-      case 'edit-exp': editExpense(id); break;
+      case 'add-exp':
+      case 'edit-exp':
+      case 'import-alipay':
+      case 'mf-day':
+      case 'mf-payer':
+      case 'mf-split':
+      case 'cycle-split':
+      case 'copy-money-summary':
+      case 'toggle-settled':
+        if (window.TripMoney) window.TripMoney.handleAction(act, id, moneyCtx());
+        break;
       case 'del-exp': if (confirm('ลบรายการนี้?')) { state.expenses = state.expenses.filter((x) => x.id !== id); save('ลบแล้ว'); } break;
       case 'edit-rate':
         openForm('อัตราแลกเปลี่ยน', [{ name: 'rate', label: '1 หยวน (¥) = ? บาท', type: 'number', step: '0.0001', value: state.trip.rate, req: true }], (v) => { state.trip.rate = Number(v.rate); save(); });
