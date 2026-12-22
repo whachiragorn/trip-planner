@@ -1000,8 +1000,8 @@
    "amount": 12335.16,
    "cny": 2467.03,
    "payer": "บอส",
-   "splitType": "settled",
-   "split": "ยอดที่เคลียร์แล้ว (ไม่คิดโอน)"
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
   },
   {
    "id": "eboss_wx_01",
