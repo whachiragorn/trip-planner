@@ -1073,7 +1073,11 @@
    "label": "Bao's Pastry (鲍师傅 ขนมปังหมูหยอง)",
    "cny": 7.68,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🍜 อาหาร",
+   "currency": "CNY",
+   "amount": 7.68,
+   "splitType": "equal"
   },
   {
    "id": "eboss_d4_02",
