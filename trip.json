@@ -976,8 +976,8 @@
    "amount": 24394,
    "cny": 4878.8,
    "payer": "บอส",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
+   "splitType": "settled",
+   "split": "ยอดที่เคลียร์แล้ว (ไม่คิดโอน)"
   },
   {
    "id": "emxqrqsidsfhk",
