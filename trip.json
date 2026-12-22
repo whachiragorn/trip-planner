@@ -976,8 +976,20 @@
    "amount": 24394,
    "cny": 4878.8,
    "payer": "บอส",
-   "splitType": "settled",
-   "split": "ยอดที่เคลียร์แล้ว (ไม่คิดโอน)"
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
+   "id": "emxywdq3uvcna",
+   "day": -1,
+   "label": "ที่พัก 5 วัน 4 คืน",
+   "cat": "📦 อื่นๆ",
+   "currency": "THB",
+   "amount": 11316.32,
+   "cny": 2263.26,
+   "payer": "บอส",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
   },
   {
    "id": "emxqrqsidsfhk",
