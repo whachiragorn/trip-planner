@@ -1016,6 +1016,18 @@
    "split": "หาร 2"
   },
   {
+   "id": "emxyfmia6m001",
+   "day": 0,
+   "label": "Grab ไปสนามบิน",
+   "cat": "🚇 เดินทาง",
+   "currency": "THB",
+   "amount": 478,
+   "cny": 95.6,
+   "payer": "บอส",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
+  },
+  {
    "id": "emxqvulnjai0m",
    "day": 1,
    "label": "เครปไข่",
