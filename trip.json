@@ -1144,6 +1144,54 @@
       "split": "หาร 2 เท่ากัน"
     },
     {
+      "id": "egift_wx_01",
+      "day": 1,
+      "label": "Ah Ma Handmade Milk Tea (WeChat)",
+      "cat": "🍜 อาหาร",
+      "currency": "CNY",
+      "amount": 29.0,
+      "cny": 29.0,
+      "payer": "กิ๊ฟ",
+      "splitType": "equal",
+      "split": "หาร 2 เท่ากัน"
+    },
+    {
+      "id": "egift_wx_02",
+      "day": 1,
+      "label": "Future Studio / Deposit (WeChat)",
+      "cat": "🎟️ กิจกรรม/ตั๋ว",
+      "currency": "CNY",
+      "amount": 299.0,
+      "cny": 299.0,
+      "payer": "กิ๊ฟ",
+      "splitType": "equal",
+      "split": "หาร 2 เท่ากัน"
+    },
+    {
+      "id": "egift_wx_03",
+      "day": 1,
+      "label": "HEYTEA (WeChat)",
+      "cat": "🍜 อาหาร",
+      "currency": "CNY",
+      "amount": 38.0,
+      "cny": 38.0,
+      "payer": "กิ๊ฟ",
+      "splitType": "equal",
+      "split": "หาร 2 เท่ากัน"
+    },
+    {
+      "id": "egift_wx_04",
+      "day": 1,
+      "label": "Banzhuo BBQ Izakaya - People's Square (WeChat)",
+      "cat": "🍜 อาหาร",
+      "currency": "CNY",
+      "amount": 114.6,
+      "cny": 114.6,
+      "payer": "กิ๊ฟ",
+      "splitType": "equal",
+      "split": "หาร 2 เท่ากัน"
+    },
+    {
       "id": "eboss_d3_01",
       "day": 2,
       "label": "7-Eleven (统一超商)",
@@ -1311,6 +1359,18 @@
       "currency": "CNY",
       "amount": 3,
       "cny": 3,
+      "payer": "กิ๊ฟ",
+      "splitType": "equal",
+      "split": "หาร 2 เท่ากัน"
+    },
+    {
+      "id": "egift_wx_05",
+      "day": 3,
+      "label": "Ah Ma Handmade Milk Tea (WeChat)",
+      "cat": "🍜 อาหาร",
+      "currency": "CNY",
+      "amount": 29.0,
+      "cny": 29.0,
       "payer": "กิ๊ฟ",
       "splitType": "equal",
       "split": "หาร 2 เท่ากัน"
