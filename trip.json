@@ -1451,6 +1451,18 @@
    "split": "หาร 2 เท่ากัน"
   },
   {
+   "id": "emxygm70z5edx",
+   "day": 3,
+   "label": "Metro (East Nanjing Rd → People's Square)",
+   "cat": "🚇 เดินทาง",
+   "currency": "CNY",
+   "amount": 3,
+   "cny": 3,
+   "payer": "กิ๊ฟ",
+   "splitType": "personal",
+   "split": "ส่วนตัว (ไม่หาร)"
+  },
+  {
    "id": "eboss_d5_01",
    "day": 4,
    "label": "Lawson (罗森 ถนน Niuzhuang)",
@@ -1519,18 +1531,6 @@
    "amount": 547,
    "cny": 109.4,
    "payer": "บอส",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
-  },
-  {
-   "id": "emxygm70z5edx",
-   "day": 4,
-   "label": "Metro (East Nanjing Rd → People's Square)",
-   "cat": "🚇 เดินทาง",
-   "currency": "CNY",
-   "amount": 3,
-   "cny": 3,
-   "payer": "กิ๊ฟ",
    "splitType": "equal",
    "split": "หาร 2 เท่ากัน"
   },
