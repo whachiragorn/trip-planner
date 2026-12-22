@@ -1327,14 +1327,15 @@
   {
    "id": "eboss_d4_02",
    "day": 3,
-   "label": "ร้านย่าน Huaihai Rd (淮海中路)",
+   "label": "Qingzhi Hand Cream (Huaihai Rd)",
    "cny": 90,
    "payer": "บอส",
-   "split": "หาร 2 เท่ากัน",
+   "split": "กำหนดยอดเอง",
    "cat": "🛍️ ช้อปปิ้ง",
    "currency": "CNY",
    "amount": 90,
-   "splitType": "equal"
+   "splitType": "custom",
+   "bossShare": 60
   },
   {
    "id": "eboss_d4_03",
