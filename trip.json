@@ -1373,8 +1373,9 @@
    "amount": 145,
    "cny": 145,
    "payer": "กิ๊ฟ",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
+   "splitType": "custom",
+   "split": "กำหนดยอดเอง",
+   "bossShare": 60
   },
   {
    "id": "emxygm70zbdnd",
