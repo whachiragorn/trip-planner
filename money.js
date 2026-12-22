@@ -83,6 +83,7 @@ window.TripMoney = (() => {
     const shareTHB = { บอส: 0, กิ๊ฟ: 0 };
     const byCat = {};
     const byDay = Array.from({ length: Math.max(daysCount, 1) }, () => 0);
+    let preTripTHB = 0;
     let totalTHB = 0;
     let totalCNY = 0;
 
@@ -102,8 +103,13 @@ window.TripMoney = (() => {
       const cat = getCat(e);
       byCat[cat] = (byCat[cat] || 0) + thb;
 
-      const dIdx = Math.max(0, Math.min(byDay.length - 1, Number(e.day) || 0));
-      byDay[dIdx] += thb;
+      const rawDay = Number(e.day);
+      if (rawDay === -1) {
+        preTripTHB += thb;
+      } else {
+        const dIdx = Math.max(0, Math.min(byDay.length - 1, rawDay || 0));
+        byDay[dIdx] += thb;
+      }
     });
 
     // net > 0 means that person overpaid and should RECEIVE money
@@ -119,7 +125,7 @@ window.TripMoney = (() => {
       };
     }
 
-    return { paidTHB, shareTHB, byCat, byDay, totalTHB, totalCNY, transfer };
+    return { paidTHB, shareTHB, byCat, byDay, preTripTHB, totalTHB, totalCNY, transfer };
   }
 
   function buildLineSummary(state, fmt) {
@@ -169,7 +175,7 @@ window.TripMoney = (() => {
 
     const catEntries = Object.entries(sum.byCat).sort((a, b) => b[1] - a[1]);
     const maxCat = catEntries.length ? catEntries[0][1] : 1;
-    const maxDay = Math.max(...sum.byDay, 1);
+    const maxDay = Math.max(sum.preTripTHB || 0, ...sum.byDay, 1);
 
     const settlementBanner = sum.transfer
       ? `<div class="settle-banner ${cleared ? 'cleared' : ''}">
@@ -236,6 +242,10 @@ window.TripMoney = (() => {
         <div class="card">
           <h4 class="chart-title">📅 แยกตามวัน</h4>
           <div class="bar-list">
+            ${sum.preTripTHB > 0 ? `<div class="bar-row">
+              <div class="bar-top"><span>ก่อนเดินทาง</span><b>฿${fmt(sum.preTripTHB, 0)} <small class="muted">(¥${fmt(rate ? sum.preTripTHB / rate : 0, 0)})</small></b></div>
+              <div class="bar-track pre"><i style="width:${Math.max(4, (sum.preTripTHB / maxDay) * 100)}%"></i></div>
+            </div>` : ''}
             ${sum.byDay.map((v, i) => {
               const dt = dayDate(i);
               return `<div class="bar-row">
@@ -259,6 +269,7 @@ window.TripMoney = (() => {
         <div class="money-filters">
           <div class="filter-group">
             <button type="button" class="chip ${filter.day === 'all' ? 'active' : ''}" data-act="mf-day" data-id="all">ทุกวัน</button>
+            <button type="button" class="chip ${String(filter.day) === '-1' ? 'active' : ''}" data-act="mf-day" data-id="-1">ก่อนเดินทาง</button>
             ${state.days.map((_, i) => `<button type="button" class="chip ${String(filter.day) === String(i) ? 'active' : ''}" data-act="mf-day" data-id="${i}">D${i + 1}</button>`).join('')}
           </div>
           <div class="filter-group">
@@ -284,8 +295,11 @@ window.TripMoney = (() => {
             const customHint = spType === 'custom'
               ? `<div class="muted" style="font-size:.72rem">บอส ${cur === 'THB' ? '฿' : '¥'}${fmt(e.bossShare || 0)} · กิ๊ฟ ${cur === 'THB' ? '฿' : '¥'}${fmt(Math.max(0, amt - (Number(e.bossShare) || 0)))}</div>`
               : '';
+            const dayTag = Number(e.day) === -1
+              ? '<span class="day-pill pre">ก่อนเดินทาง</span>'
+              : `<span class="day-pill">D${Number(e.day) + 1}</span>`;
             return `<tr>
-              <td><span class="day-pill">D${Number(e.day) + 1}</span></td>
+              <td>${dayTag}</td>
               <td>
                 <div class="exp-label">${esc(e.label)}</div>
                 <div class="exp-meta">${esc(cat)}</div>
@@ -334,10 +348,11 @@ window.TripMoney = (() => {
 
     $('#modalTitle').textContent = id ? 'แก้ไขค่าใช้จ่าย' : 'เพิ่มค่าใช้จ่าย';
     const form = $('#modalForm');
+    const expDayOpts = [{ v: -1, t: 'ค่าใช้จ่ายก่อนเดินทาง' }].concat(dayOptions(false));
     form.innerHTML = `
       <div class="row2">
         <div class="field"><label>วัน</label>
-          <select name="day">${dayOptions(false).map((o) => `<option value="${o.v}" ${String(o.v) === String(e.day) ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select>
+          <select name="day">${expDayOpts.map((o) => `<option value="${o.v}" ${String(o.v) === String(e.day) ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select>
         </div>
         <div class="field"><label>หมวดหมู่</label>
           <select name="cat">${CATS.map((c) => `<option value="${esc(c)}" ${c === cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
@@ -369,8 +384,8 @@ window.TripMoney = (() => {
           </select>
         </div>
       </div>
-      <div class="field" id="customSplitWrap" ${spType === 'custom' ? '' : 'hidden'}>
-        <label>ส่วนของ “บอส” (<span id="customCurUnit">${cur === 'THB' ? '฿' : '¥'}</span>) — ที่เหลือจะเป็นของกิ๊ฟอัตโนมัติ</label>
+      <div class="field" id="customSplitWrap" style="${spType === 'custom' ? '' : 'display:none'}">
+        <label id="customSplitLabel">ส่วนของ “บอส” (${cur === 'THB' ? '฿' : '¥'}) — ที่เหลือจะเป็นของกิ๊ฟอัตโนมัติ</label>
         <input name="bossShare" id="expBossShare" type="number" step="0.01" min="0" value="${esc(bossShareVal)}" placeholder="เช่น 100" />
         <div class="muted" id="customGiftPreview" style="font-size:.8rem;margin-top:4px"></div>
       </div>
@@ -383,13 +398,14 @@ window.TripMoney = (() => {
 
     const updateCustomUI = () => {
       const isCustom = $('#expSplitSel').value === 'custom';
-      $('#customSplitWrap').hidden = !isCustom;
+      $('#customSplitWrap').style.display = isCustom ? '' : 'none';
       const c = $('#expCurSel').value;
-      $('#customCurUnit').textContent = c === 'THB' ? '฿' : '¥';
+      const unit = c === 'THB' ? '฿' : '¥';
+      $('#customSplitLabel').textContent = `ส่วนของ “บอส” (${unit}) — ที่เหลือจะเป็นของกิ๊ฟอัตโนมัติ`;
       const total = Number($('#expAmtInp').value) || 0;
       const boss = Math.max(0, Math.min(total, Number($('#expBossShare').value) || 0));
       const gift = Math.max(0, total - boss);
-      $('#customGiftPreview').textContent = `→ บอส: ${c === 'THB' ? '฿' : '¥'}${boss.toFixed(2)} · กิ๊ฟ: ${c === 'THB' ? '฿' : '¥'}${gift.toFixed(2)}`;
+      $('#customGiftPreview').textContent = `→ บอส: ${unit}${boss.toFixed(2)} · กิ๊ฟ: ${unit}${gift.toFixed(2)}`;
     };
     $('#expSplitSel').addEventListener('change', updateCustomUI);
     $('#expCurSel').addEventListener('change', updateCustomUI);
@@ -413,7 +429,7 @@ window.TripMoney = (() => {
       const rate = Number(state.trip.rate) || 4.6;
       const updated = {
         id: e.id,
-        day: Number(v.day) || 0,
+        day: Number(v.day),
         label: v.label.trim(),
         cat: v.cat,
         currency,
