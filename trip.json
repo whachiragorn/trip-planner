@@ -1085,7 +1085,11 @@
    "label": "ร้านย่าน Huaihai Rd (淮海中路)",
    "cny": 90,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🛍️ ช้อปปิ้ง",
+   "currency": "CNY",
+   "amount": 90,
+   "splitType": "equal"
   },
   {
    "id": "eboss_d4_03",
