@@ -1518,8 +1518,8 @@
    "amount": 711.22,
    "cny": 711.22,
    "payer": "กิ๊ฟ",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
+   "splitType": "personal",
+   "split": "ส่วนตัว (ไม่หาร)"
   },
   {
    "id": "emxygm70zr87a",
