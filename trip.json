@@ -976,8 +976,8 @@
    "amount": 24394,
    "cny": 4878.8,
    "payer": "บอส",
-   "splitType": "personal",
-   "split": "ส่วนตัว (ไม่หาร)"
+   "splitType": "for_other",
+   "split": "ออกแทนอีกคน 100%"
   },
   {
    "id": "emxqrqsidsfhk",
