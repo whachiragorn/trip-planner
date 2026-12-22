@@ -1201,8 +1201,8 @@
    "amount": 299,
    "cny": 299,
    "payer": "กิ๊ฟ",
-   "splitType": "equal",
-   "split": "หาร 2 เท่ากัน"
+   "splitType": "personal",
+   "split": "ส่วนตัว (ไม่หาร)"
   },
   {
    "id": "egift_wx_03",
