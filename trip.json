@@ -1397,8 +1397,8 @@
    "amount": 145,
    "cny": 145,
    "payer": "กิ๊ฟ",
-   "splitType": "custom",
-   "split": "กำหนดยอดเอง",
+   "splitType": "personal",
+   "split": "ส่วนตัว (ไม่หาร)",
    "bossShare": 60
   },
   {
