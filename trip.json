@@ -968,6 +968,18 @@
  ],
  "expenses": [
   {
+   "id": "emxyfv5xfn1ff",
+   "day": -1,
+   "label": "ตั๋วเครื่องบินไป กลับ Economy",
+   "cat": "🚇 เดินทาง",
+   "currency": "THB",
+   "amount": 24394,
+   "cny": 4878.8,
+   "payer": "บอส",
+   "splitType": "for_other",
+   "split": "ออกแทนอีกคน 100%"
+  },
+  {
    "id": "emxqrqsidsfhk",
    "day": 0,
    "label": "Maglev",
