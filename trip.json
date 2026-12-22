@@ -1174,6 +1174,18 @@
    "currency": "CNY",
    "amount": 153.96,
    "splitType": "equal"
+  },
+  {
+   "id": "emxyfkdd77427",
+   "day": 4,
+   "label": "Line Man กลับบ้าน",
+   "cat": "🚇 เดินทาง",
+   "currency": "THB",
+   "amount": 547,
+   "cny": 109.4,
+   "payer": "บอส",
+   "splitType": "equal",
+   "split": "หาร 2 เท่ากัน"
   }
  ],
  "tips": [
