@@ -1121,7 +1121,11 @@
    "label": "Lawson (罗森 ถนน Niuzhuang)",
    "cny": 20.1,
    "payer": "บอส",
-   "split": ""
+   "split": "หาร 2 เท่ากัน",
+   "cat": "🏪 สะดวกซื้อ",
+   "currency": "CNY",
+   "amount": 20.1,
+   "splitType": "equal"
   },
   {
    "id": "eboss_d5_02",
